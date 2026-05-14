@@ -1,0 +1,3033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visit Health · Home Care Journey Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0E1116;
+  --ink-2: #2A2F36;
+  --muted: #5B6470;
+  --muted-2: #8A929D;
+  --rule: #E5E7EB;
+  --rule-soft: #EFF1F4;
+  --surface: #FFFFFF;
+  --surface-alt: #F7F8FA;
+  --surface-3: #F2F4F7;
+  --accent: #0F62FE;
+  --accent-2: #0A4FCC;
+  --accent-soft: #E8EFFC;
+  --accent-tint: #F5F8FF;
+  --success: #0E8F4F;
+  --success-soft: #E6F4ED;
+  --warn: #B45309;
+  --warn-soft: #FDF1E2;
+  --danger: #C0322B;
+  --danger-soft: #FBEAE9;
+  --lavender: #5B4FCF;
+  --lavender-soft: #F0EEFB;
+  --teal: #0F766E;
+  --teal-soft: #E6F2F0;
+
+  --display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  --body: 'Inter', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+html, body { font-family: var(--body); font-size: 15px; color: var(--ink); background: linear-gradient(180deg, #F8F9FB 0%, #EFF1F5 100%); line-height: 1.5; min-height: 100vh; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+/* ============ APP SHELL ============ */
+.app {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 32px 80px;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 56px;
+  align-items: start;
+}
+
+/* ============ LEFT: OPERATIONS PANEL ============ */
+.ops { min-width: 0; }
+
+.brand-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: var(--ink);
+  display: grid; place-items: center;
+  color: white;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+.brand-name {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.brand-sub {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+.demo-controls {
+  display: flex;
+  gap: 8px;
+}
+.demo-btn {
+  padding: 8px 14px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+  transition: all 150ms;
+}
+.demo-btn:hover { border-color: var(--ink); }
+.demo-btn.primary {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+
+/* ============ CONDITION SWITCHER (compact pills) ============ */
+.cond-switch {
+  display: inline-flex;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 100px;
+  padding: 4px;
+  margin-bottom: 24px;
+}
+.cond-btn {
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  border-radius: 100px;
+  transition: all 150ms;
+}
+.cond-btn.active {
+  background: var(--ink);
+  color: white;
+}
+
+/* ============ STAGE HERO ============ */
+.stage-hero { margin-bottom: 32px; }
+.stage-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 6px 12px;
+  border-radius: 100px;
+  margin-bottom: 16px;
+}
+.stage-tag::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(15,98,254,0.2);
+}
+.stage-tag.danger { color: var(--danger); background: var(--danger-soft); }
+.stage-tag.danger::before { background: var(--danger); box-shadow: 0 0 0 3px rgba(192,50,43,0.2); }
+.stage-tag.success { color: var(--success); background: var(--success-soft); }
+.stage-tag.success::before { background: var(--success); box-shadow: 0 0 0 3px rgba(14,143,79,0.2); }
+.stage-tag.warn { color: var(--warn); background: var(--warn-soft); }
+.stage-tag.warn::before { background: var(--warn); box-shadow: 0 0 0 3px rgba(180,83,9,0.2); }
+
+.stage-h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(36px, 5vw, 56px);
+  letter-spacing: -0.03em;
+  line-height: 1.0;
+  margin-bottom: 16px;
+  color: var(--ink);
+}
+.stage-lede {
+  font-size: 17px;
+  color: var(--ink-2);
+  line-height: 1.55;
+  max-width: 60ch;
+}
+
+/* ============ MINI TIMELINE ============ */
+.mini-timeline {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 32px 0 40px;
+  padding: 16px 20px;
+  background: var(--surface);
+  border-radius: 14px;
+  border: 1px solid var(--rule);
+  overflow-x: auto;
+}
+.mt-step {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.mt-num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--surface-alt);
+  display: grid; place-items: center;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 11px;
+  color: var(--muted);
+  transition: all 200ms;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.mt-step.active .mt-num {
+  background: var(--ink); color: white;
+  transform: scale(1.12);
+  box-shadow: 0 0 0 4px rgba(14,17,22,0.06);
+}
+.mt-step.done .mt-num {
+  background: var(--accent-soft); color: var(--accent);
+}
+.mt-step.done .mt-num::after { content: '✓'; font-size: 12px; }
+.mt-step.done .mt-num { font-size: 0; }
+.mt-label {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 500;
+  white-space: nowrap;
+  margin-right: 8px;
+}
+.mt-step.active .mt-label { color: var(--ink); font-weight: 600; }
+.mt-sep {
+  width: 20px;
+  height: 1px;
+  background: var(--rule);
+  flex-shrink: 0;
+}
+
+/* ============ OPS CONTENT ============ */
+.ops-section { margin-bottom: 36px; }
+.ops-section-h {
+  font-family: var(--display);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--accent-soft);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ops-section-h::before {
+  content: ''; width: 6px; height: 6px;
+  background: var(--accent); border-radius: 50%;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 22px;
+}
+.card-accent { background: var(--accent-tint); border-color: rgba(15,98,254,0.15); }
+.card-success { background: var(--success-soft); border-color: rgba(14,143,79,0.18); }
+.card-warn { background: var(--warn-soft); border-color: rgba(180,83,9,0.20); }
+.card-danger { background: var(--danger-soft); border-color: rgba(192,50,43,0.20); }
+.card-lav { background: var(--lavender-soft); border-color: rgba(91,79,207,0.18); }
+.card-ink { background: var(--ink); color: white; border-color: var(--ink); }
+
+.card-h {
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.card-h-ico {
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  background: var(--ink); color: white;
+  display: grid; place-items: center;
+  font-size: 13px; flex-shrink: 0;
+  font-weight: 700;
+}
+.card-h-ico.accent { background: var(--accent); }
+.card-h-ico.success { background: var(--success); }
+.card-h-ico.warn { background: var(--warn); }
+.card-h-ico.danger { background: var(--danger); }
+.card-h-ico.lav { background: var(--lavender); }
+.card-ink .card-h-ico { background: rgba(255,255,255,0.15); color: white; }
+
+.card-body { font-size: 13.5px; color: var(--ink-2); line-height: 1.55; }
+.card-ink .card-body { color: rgba(255,255,255,0.85); }
+.card-list { list-style: none; }
+.card-list li {
+  font-size: 13px; color: var(--ink-2);
+  padding: 5px 0 5px 20px; position: relative; line-height: 1.5;
+}
+.card-list li::before {
+  content: '→'; position: absolute; left: 0; top: 4px;
+  color: var(--accent); font-weight: 700;
+}
+.card-success .card-list li::before { color: var(--success); content: '✓'; }
+.card-danger .card-list li::before { color: var(--danger); content: '✕'; }
+.card-warn .card-list li::before { color: var(--warn); }
+.card-ink .card-list li { color: rgba(255,255,255,0.85); }
+.card-ink .card-list li::before { color: rgba(255,255,255,0.5); }
+
+.dual { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.tri { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+.kv {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  font-size: 13.5px;
+}
+.kv:last-child { border-bottom: none; }
+.kv-k { color: var(--muted); font-weight: 500; }
+.kv-v { color: var(--ink); }
+
+/* operation log feed for stage 8 */
+.feed-item {
+  display: grid;
+  grid-template-columns: 70px 1fr auto;
+  gap: 14px;
+  padding: 12px 0;
+  align-items: center;
+  border-bottom: 1px solid var(--rule-soft);
+  font-size: 13px;
+}
+.feed-item:last-child { border-bottom: none; }
+.feed-time {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: -0.01em;
+}
+.feed-event { font-weight: 500; color: var(--ink); }
+.feed-event small { display:block; color: var(--muted); font-weight: 400; font-size: 11.5px; margin-top: 2px; }
+.feed-pill {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 100px;
+  letter-spacing: 0.04em;
+}
+.fp-done { background: var(--success-soft); color: var(--success); }
+.fp-now { background: var(--accent-soft); color: var(--accent); }
+.fp-wait { background: var(--surface-3); color: var(--muted); }
+.fp-warn { background: var(--warn-soft); color: var(--warn); }
+
+/* invoice */
+.inv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.inv-table th {
+  text-align: left;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 10px 0 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.inv-table th:not(:first-child),
+.inv-table td:not(:first-child) { text-align: right; }
+.inv-table td {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.inv-table td:first-child { color: var(--ink); font-weight: 500; }
+.inv-table tfoot td {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--accent);
+  padding-top: 16px;
+  border-bottom: none;
+  border-top: 2px solid var(--accent);
+}
+.inv-table tfoot td:first-child {
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 700;
+}
+
+/* ============ RIGHT: PHONE DOCK ============ */
+.phone-dock {
+  position: sticky;
+  top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.phone-meta {
+  text-align: center;
+  margin-bottom: 14px;
+}
+.phone-meta-l {
+  font-size: 10px;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.phone-meta-v {
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.phone {
+  width: 380px;
+  height: 780px;
+  background: linear-gradient(145deg, #1a1d23 0%, #0c0e12 100%);
+  border-radius: 50px;
+  padding: 14px;
+  box-shadow:
+    0 50px 100px -30px rgba(14,17,22,0.40),
+    0 30px 60px -20px rgba(14,17,22,0.30),
+    inset 0 0 0 2px rgba(255,255,255,0.05);
+  position: relative;
+}
+.phone::before {
+  content: '';
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 30px;
+  background: #000;
+  border-radius: 100px;
+  z-index: 100;
+}
+.phone-screen {
+  width: 100%; height: 100%;
+  background: var(--surface);
+  border-radius: 38px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* status bar */
+.sb {
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 32px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+.sb-icons { display: flex; gap: 5px; align-items: center; }
+.sb-icons svg { width: 15px; height: 15px; }
+
+/* app bar */
+.ab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 22px 14px;
+  flex-shrink: 0;
+  background: white;
+  position: relative;
+  z-index: 5;
+}
+.ab-back {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--surface-alt);
+  display: grid; place-items: center;
+  font-size: 18px; color: var(--ink);
+  cursor: pointer;
+  transition: background 150ms;
+}
+.ab-back:hover { background: var(--surface-3); }
+.ab-back.hidden { visibility: hidden; }
+.ab-title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  flex: 1;
+  color: var(--ink);
+}
+.ab-action {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* screen body */
+.sc {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 22px 24px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+.sc::-webkit-scrollbar { width: 4px; }
+.sc::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 2px; }
+
+.sc-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+  margin: 8px 0 6px;
+}
+.sc-eyebrow.danger { color: var(--danger); }
+.sc-eyebrow.success { color: var(--success); }
+.sc-eyebrow.warn { color: var(--warn); }
+.sc-eyebrow::before { content: ''; }
+.sc-eyebrow.danger::before {
+  content: '●'; margin-right: 4px;
+  animation: blink 1s ease-in-out infinite;
+}
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+.sc-h {
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+.sc-h.sm { font-size: 22px; }
+.sc-sub {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.sc-section-h {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+  margin: 20px 0 8px;
+}
+
+.sc-card {
+  background: var(--surface-alt);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  border: 1px solid var(--rule-soft);
+  transition: all 150ms;
+}
+.sc-card.tight { padding: 11px 14px; }
+.sc-card.accent { background: var(--accent-soft); border-color: rgba(15,98,254,0.18); }
+.sc-card.warn { background: var(--warn-soft); border-color: rgba(180,83,9,0.20); }
+.sc-card.danger { background: var(--danger-soft); border-color: rgba(192,50,43,0.20); }
+.sc-card.success { background: var(--success-soft); border-color: rgba(14,143,79,0.20); }
+.sc-card.lav { background: var(--lavender-soft); border-color: rgba(91,79,207,0.18); }
+.sc-card.tap { cursor: pointer; }
+.sc-card.tap:hover { border-color: var(--ink); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(14,17,22,0.06); }
+.sc-card.selected { background: var(--ink); color: white; border-color: var(--ink); }
+.sc-card.selected .sc-card-t, .sc-card.selected .sc-card-d { color: white; }
+.sc-card.selected .sc-card-d { color: rgba(255,255,255,0.8); }
+
+.sc-card-t {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ink);
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sc-card-d {
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.sc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  font-size: 12.5px;
+}
+.sc-row:last-child { border-bottom: none; }
+.sc-row-k { color: var(--muted); }
+.sc-row-v { color: var(--ink); font-weight: 600; text-align: right; }
+
+.sc-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.sc-pill.accent { background: var(--accent-soft); color: var(--accent); }
+.sc-pill.success { background: var(--success-soft); color: var(--success); }
+.sc-pill.warn { background: var(--warn-soft); color: var(--warn); }
+.sc-pill.danger { background: var(--danger-soft); color: var(--danger); }
+.sc-pill.neutral { background: var(--surface-3); color: var(--ink-2); }
+.sc-pill.dark { background: var(--ink); color: white; }
+
+.sc-cta {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  background: var(--ink);
+  color: white;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 18px;
+  font-family: inherit;
+  transition: transform 100ms;
+  border: none;
+  cursor: pointer;
+}
+.sc-cta:hover { transform: translateY(-1px); background: #000; }
+.sc-cta:active { transform: translateY(0); }
+.sc-cta.danger { background: var(--danger); }
+.sc-cta.danger:hover { background: #a02a24; }
+.sc-cta.success { background: var(--success); }
+.sc-cta.outline {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  margin-top: 10px;
+}
+.sc-cta.outline:hover { border-color: var(--ink); background: var(--surface); }
+.sc-cta.disabled { opacity: 0.5; pointer-events: none; }
+
+/* avatar */
+.av {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  display: grid; place-items: center;
+  font-weight: 700; font-size: 14px;
+  font-family: var(--display);
+  flex-shrink: 0;
+}
+.av.lav { background: var(--lavender); }
+.av.teal { background: var(--teal); }
+.av.warn { background: var(--warn); }
+.av.danger { background: var(--danger); }
+.av.ink { background: var(--ink); }
+.av.sm { width: 36px; height: 36px; font-size: 12px; }
+.av.lg { width: 56px; height: 56px; font-size: 18px; }
+
+/* vital tiles */
+.vital-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.vital {
+  background: var(--surface-alt);
+  border-radius: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--rule-soft);
+}
+.vital-l {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.vital-v {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1;
+}
+.vital-v small { font-size: 11px; color: var(--muted); font-weight: 500; font-family: var(--body); margin-left: 3px; }
+.vital-v.ok { color: var(--success); }
+.vital-v.warn { color: var(--warn); }
+.vital-v.danger { color: var(--danger); }
+.vital-d {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* chart */
+.mini-chart {
+  background: var(--surface-alt);
+  border-radius: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--rule-soft);
+  margin-bottom: 12px;
+}
+.mc-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+.mc-l {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 600;
+}
+.mc-v {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.mc-v small { font-size: 12px; color: var(--muted); font-weight: 500; font-family: var(--body); }
+.mc-trend {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--success);
+}
+.mc-trend.up::before { content: '↑ '; }
+.mc-trend.down { color: var(--danger); }
+.mc-trend.down::before { content: '↓ '; }
+
+/* map */
+.live-map {
+  width: 100%;
+  height: 140px;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 12px;
+  border: 1px solid var(--rule-soft);
+  background:
+    radial-gradient(circle at 30% 70%, rgba(15,98,254,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 30%, rgba(91,79,207,0.06) 0%, transparent 40%),
+    linear-gradient(135deg, var(--accent-tint) 0%, var(--surface-alt) 100%);
+}
+.live-map svg.streets {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0.5;
+}
+.map-pin {
+  position: absolute;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid white;
+  box-shadow: 0 2px 6px rgba(15,98,254,0.4);
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+.map-pin.home {
+  background: var(--ink);
+  box-shadow: 0 2px 6px rgba(14,17,22,0.3);
+}
+.map-pulse {
+  position: absolute;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  transform: translate(-50%, -50%);
+  animation: mapPulse 2s ease-out infinite;
+  z-index: 1;
+}
+@keyframes mapPulse {
+  0% { width: 16px; height: 16px; opacity: 1; }
+  100% { width: 70px; height: 70px; opacity: 0; }
+}
+.map-label {
+  position: absolute;
+  font-size: 10px;
+  font-weight: 700;
+  background: white;
+  padding: 3px 8px;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  white-space: nowrap;
+  z-index: 3;
+}
+
+/* progress bar */
+.prog {
+  height: 8px;
+  background: var(--rule);
+  border-radius: 100px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+.prog-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--lavender));
+  border-radius: 100px;
+  transition: width 600ms cubic-bezier(.4,.0,.2,1);
+}
+.prog-fill.warn { background: linear-gradient(90deg, var(--warn), var(--danger)); }
+.prog-fill.success { background: linear-gradient(90deg, var(--success), #14a85f); }
+
+.chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+
+/* tap-hint overlay */
+.tap-hint {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(14,17,22,0.92);
+  color: white;
+  font-size: 11px;
+  padding: 8px 14px;
+  border-radius: 100px;
+  font-weight: 500;
+  white-space: nowrap;
+  display: flex; align-items: center; gap: 6px;
+  z-index: 50;
+  animation: floatHint 2.5s ease-in-out infinite;
+  pointer-events: none;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+@keyframes floatHint {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -4px); }
+}
+.tap-hint::before {
+  content: '👆';
+  font-size: 13px;
+}
+
+/* loading dots */
+.loading-dots {
+  display: inline-flex; gap: 3px;
+}
+.loading-dots span {
+  width: 5px; height: 5px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: loadDot 1.2s ease-in-out infinite;
+}
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes loadDot {
+  0%, 60%, 100% { opacity: 0.3; transform: scale(0.8); }
+  30% { opacity: 1; transform: scale(1); }
+}
+
+/* transition between screens */
+.screen-enter {
+  animation: screenIn 320ms cubic-bezier(.2,.7,.2,1);
+}
+@keyframes screenIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* time stamp small */
+.ts {
+  font-size: 10px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* responsive */
+@media (max-width: 1100px) {
+  .app { grid-template-columns: 1fr; gap: 32px; }
+  .phone-dock { position: relative; top: auto; margin: 0 auto; }
+  .phone { width: 360px; height: 740px; }
+}
+@media (max-width: 600px) {
+  .app { padding: 24px 16px 60px; }
+  .stage-h1 { font-size: 32px; }
+  .phone { width: 320px; height: 660px; }
+  .dual, .tri { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- LEFT: OPS PANEL -->
+  <div class="ops">
+    <div class="brand-row">
+      <div class="brand">
+        <div class="brand-mark">V</div>
+        <div>
+          <div class="brand-name">Visit Health</div>
+          <div class="brand-sub">Home Care · Live Prototype</div>
+        </div>
+      </div>
+      <div class="demo-controls">
+        <button class="demo-btn" id="restart-btn">↻ Restart</button>
+        <button class="demo-btn primary" id="auto-btn">▶ Auto-play</button>
+      </div>
+    </div>
+
+    <div class="cond-switch" id="cond-switch">
+      <button class="cond-btn active" data-cond="dengue">Case 01 · Dengue</button>
+      <button class="cond-btn" data-cond="age">Case 02 · Acute Gastroenteritis</button>
+    </div>
+
+    <!-- Stage hero -->
+    <div class="stage-hero" id="stage-hero"></div>
+
+    <!-- Mini timeline -->
+    <div class="mini-timeline" id="mini-timeline"></div>
+
+    <!-- Ops content (changes per stage) -->
+    <div id="ops-content"></div>
+  </div>
+
+  <!-- RIGHT: PHONE -->
+  <div class="phone-dock">
+    <div class="phone-meta">
+      <div class="phone-meta-l" id="phone-screen-counter">Screen 1 of N</div>
+      <div class="phone-meta-v" id="phone-screen-name">Symptom intake</div>
+    </div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="sb">
+          <span>9:41</span>
+          <span class="sb-icons">
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M1 11h2v3H1zM5 8h2v6H5zM9 5h2v9H9zM13 2h2v12h-2z"/></svg>
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 2C4 2 1 5 1 8h2c0-3 2-5 5-5s5 2 5 5h2c0-3-3-6-7-6zm0 3C6 5 4 7 4 9h2c0-1 1-2 2-2s2 1 2 2h2c0-2-2-4-4-4zm0 3a1 1 0 100 2 1 1 0 000-2z"/></svg>
+            <svg viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="1"><rect x="1" y="2" width="18" height="12" rx="2"/><rect x="2.5" y="3.5" width="13" height="9" fill="currentColor"/></svg>
+          </span>
+        </div>
+        <div class="ab" id="phone-appbar"></div>
+        <div class="sc" id="phone-screen"></div>
+      </div>
+    </div>
+    <div style="margin-top: 18px; text-align: center; font-size: 11px; color: var(--muted); max-width: 280px; line-height: 1.5;">
+      Tap any blue or dark button on the phone to advance.<br>
+      Or use the mini-timeline to jump between stages.
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const STAGES = [
+  { n: 1, key: "identify", title: "Case identification", short: "Identify" },
+  { n: 2, key: "allocate", title: "Doctor allocation",  short: "Allocate" },
+  { n: 3, key: "preauth",  title: "Insurer pre-auth",   short: "Pre-auth" },
+  { n: 4, key: "treat",    title: "Treatment process",  short: "Treat" },
+  { n: 5, key: "monitor",  title: "Daily monitoring",   short: "Monitor" },
+  { n: 6, key: "escalate", title: "Escalation event",   short: "Escalate" },
+  { n: 7, key: "mis",      title: "Daily insurer MIS",  short: "MIS" },
+  { n: 8, key: "complete", title: "Treatment sign-off", short: "Sign-off" },
+  { n: 9, key: "invoice",  title: "Final settlement",   short: "Settle" },
+];
+
+const COND = {
+  dengue: {
+    label: "Dengue",
+    fullLabel: "Dengue · Fever & Infectious Diseases",
+    package: "₹12,500",
+    duration: "7 days",
+    days: 7,
+    member: { name: "Anil Sharma", first: "Anil", age: 38, sex: "M", city: "Gurugram", policy: "Star Health", policyFull: "Star Health · MEDICLASSIC", phone: "+91 98•••••32", initial: "AS" },
+    doctor: { name: "Dr. Pooja Bhatia", first: "Pooja", initial: "PB", spec: "MD Internal Medicine", exp: "14 yrs" },
+    nurse: { name: "Pooja Singh", initial: "PS" },
+    diagnosis: "Dengue fever (A90), Day 4, NS1+",
+    al: "AL-2026-D-08842",
+    caseId: "HC-2026-08842",
+    primarySymptom: "High fever × 3 days, body aches, retro-orbital pain",
+    nextHospital: "Medanta · 6 km",
+    monitorDay: 4,
+    monitorDayLabel: "Day 4 of 7",
+    keyVital: { l: "Platelet count", v: "98", unit: "× 10³/μL", trend: "up" },
+    finalLines: [
+      ["Doctor consultation — tele/video × 14", "14", "—", "D1–D7"],
+      ["Doctor in-person — Day-1 baseline", "1", "—", "D1"],
+      ["Nursing visits — twice daily", "14", "—", "D1–D7"],
+      ["IV fluids & consumables", "7", "—", "D1–D7"],
+      ["CBC (platelet + hematocrit)", "7", "—", "D1–D7"],
+      ["LFT panel", "2", "—", "D1, D4"],
+      ["Electrolytes / RFT", "2", "—", "D1, D4"],
+      ["NS1 / IgM-IgG", "1", "—", "D1"],
+      ["Pharmacy — Rx drugs", "—", "—", "D1–D7"],
+      ["Care coordination & MIS", "1", "—", "D1–D7"],
+    ],
+  },
+  age: {
+    label: "Acute Gastroenteritis",
+    fullLabel: "Acute Gastroenteritis · Gastritis/Gastroenteritis",
+    package: "₹10,000",
+    duration: "5 days",
+    days: 5,
+    member: { name: "Meera Iyer", first: "Meera", age: 34, sex: "F", city: "Bengaluru", policy: "Niva Bupa", policyFull: "Niva Bupa · ReAssure", phone: "+91 99•••••81", initial: "MI" },
+    doctor: { name: "Dr. Kavya Reddy", first: "Kavya", initial: "KR", spec: "MBBS, DNB Family Med", exp: "9 yrs" },
+    nurse: { name: "Lavanya M", initial: "LM" },
+    diagnosis: "Acute gastroenteritis (K52.9), mild-mod dehydration",
+    al: "AL-2026-A-11763",
+    caseId: "HC-2026-11763",
+    primarySymptom: "Vomiting × 18 hrs, 6+ loose stools, fluid intolerance",
+    nextHospital: "Manipal · 6 km",
+    monitorDay: 2,
+    monitorDayLabel: "Day 2 of 5",
+    keyVital: { l: "Hydration score", v: "82", unit: "/ 100", trend: "up" },
+    finalLines: [
+      ["Doctor consultation — tele/video × 10", "10", "—", "D1–D5"],
+      ["Doctor in-person — Day-1 baseline", "1", "—", "D1"],
+      ["Nursing visits — twice daily", "10", "—", "D1–D5"],
+      ["IV fluids & consumables", "4", "—", "D1–D4"],
+      ["Serum electrolytes", "2", "—", "D1, D3"],
+      ["Urea & creatinine", "2", "—", "D1, D3"],
+      ["CBC", "1", "—", "D1"],
+      ["Stool routine (cond.)", "0-1", "—", "D1"],
+      ["Pharmacy — Rx drugs", "—", "—", "D1–D5"],
+      ["Care coordination & MIS", "1", "—", "D1–D5"],
+    ],
+  },
+};
+
+// ============================================================
+// SCREEN STATE — each stage has multiple phone screens
+// ============================================================
+const SCREENS = {
+  identify: [
+    { name: "Open Visit app", build: (d) => screen_home(d) },
+    { name: "Symptom intake — form", build: (d) => screen_symptoms(d) },
+    { name: "Eligibility check", build: (d) => screen_eligibility(d) },
+    { name: "Home care offered", build: (d) => screen_homeCareOffer(d) },
+  ],
+  allocate: [
+    { name: "Allocating your team", build: (d) => screen_allocating(d) },
+    { name: "Doctor matched", build: (d) => screen_doctorMatched(d) },
+    { name: "First tele-consult", build: (d) => screen_firstConsult(d) },
+  ],
+  preauth: [
+    { name: "Submitting to insurer", build: (d) => screen_preauthSubmit(d) },
+    { name: "Insurer query", build: (d) => screen_preauthQuery(d) },
+    { name: "Approved · AL number", build: (d) => screen_preauthApproved(d) },
+  ],
+  treat: [
+    { name: "Today's plan · Day 1", build: (d) => screen_todayPlan(d) },
+    { name: "Phlebo en route", build: (d) => screen_phleboMap(d) },
+    { name: "Pharmacy delivery", build: (d) => screen_pharmacy(d) },
+  ],
+  monitor: [
+    { name: "Vitals dashboard", build: (d) => screen_vitals(d) },
+    { name: "Lab results in", build: (d) => screen_labReport(d) },
+    { name: "Daily doctor review", build: (d) => screen_doctorReview(d) },
+  ],
+  escalate: [
+    { name: "Red-flag alert", build: (d) => screen_redFlag(d) },
+    { name: "Medical Officer review", build: (d) => screen_moReview(d) },
+    { name: "Ambulance dispatched", build: (d) => screen_ambulance(d) },
+    { name: "IPD conversion", build: (d) => screen_ipdConversion(d) },
+  ],
+  mis: [
+    { name: "Your tracker · today", build: (d) => screen_tracker(d) },
+    { name: "Insurer feed log", build: (d) => screen_insurerFeed(d) },
+  ],
+  complete: [
+    { name: "Treatment complete", build: (d) => screen_complete(d) },
+    { name: "Follow-up & advice", build: (d) => screen_followUp(d) },
+    { name: "Rate your care", build: (d) => screen_rate(d) },
+  ],
+  invoice: [
+    { name: "Final invoice", build: (d) => screen_invoice(d) },
+    { name: "Cashless settled", build: (d) => screen_settled(d) },
+  ],
+};
+
+// ============================================================
+// SCREEN RENDERERS
+// ============================================================
+
+// STAGE 1 — IDENTIFY
+function screen_home(d) {
+  return {
+    appbar: { title: "Visit Health", back: false, action: null },
+    body: `
+      <div class="screen-enter">
+        <div style="background: linear-gradient(135deg, var(--accent), var(--lavender)); border-radius: 16px; padding: 24px; color: white; margin: 12px 0 18px;">
+          <div style="font-size: 11px; opacity: 0.85; letter-spacing: 0.06em; margin-bottom: 6px;">GOOD MORNING</div>
+          <div style="font-family: var(--display); font-weight: 700; font-size: 24px; letter-spacing: -0.02em;">Hi ${d.member.first} 👋</div>
+          <div style="font-size: 12px; opacity: 0.85; margin-top: 4px;">${d.member.policyFull}</div>
+        </div>
+        <div class="sc-section-h">How can we help today?</div>
+        <div class="sc-card tap" data-action="next">
+          <div class="sc-card-t">🩺 I'm not feeling well</div>
+          <div class="sc-card-d">Talk to a doctor, book a test, get medicine</div>
+        </div>
+        <div class="sc-card tight">
+          <div class="sc-card-t">📅 My appointments</div>
+          <div class="sc-card-d">No upcoming visits</div>
+        </div>
+        <div class="sc-card tight">
+          <div class="sc-card-t">💊 Refill medicines</div>
+          <div class="sc-card-d">Reorder from past prescriptions</div>
+        </div>
+        <button class="sc-cta" data-action="next">Continue</button>
+      </div>`,
+    hint: "Tap “I'm not feeling well” or Continue",
+  };
+}
+
+function screen_symptoms(d) {
+  return {
+    appbar: { title: "Tell us what's wrong", back: true, action: null },
+    body: `
+      <div class="screen-enter">
+        <div class="sc-eyebrow">Step 1 of 3</div>
+        <div class="sc-h sm">What are you feeling right now?</div>
+        <div class="sc-sub">A Visit doctor will read this before the call.</div>
+
+        <div class="sc-section-h">Your main symptoms</div>
+        <div class="sc-card accent">
+          <div class="sc-card-t">${d.label === "Dengue" ? "🌡 High fever, body aches" : "🤢 Vomiting, loose stools"}</div>
+          <div class="sc-card-d">${d.primarySymptom}</div>
+        </div>
+
+        <div class="sc-section-h">Started</div>
+        <div class="sc-card tight">
+          <div class="sc-card-t">${d.label === "Dengue" ? "3 days ago" : "Yesterday morning"}</div>
+        </div>
+
+        <div class="sc-section-h">Anything serious?</div>
+        <div class="sc-card warn">
+          <div class="sc-card-t">⚠ Self-reported</div>
+          <div class="sc-card-d">No bleeding · no fainting · no chest pain · caregiver available 24×7</div>
+        </div>
+
+        <div class="chip-row" style="margin-top: 14px;">
+          <span class="sc-pill neutral">Age ${d.member.age}</span>
+          <span class="sc-pill neutral">${d.member.sex}</span>
+          <span class="sc-pill neutral">${d.member.city}</span>
+          <span class="sc-pill accent">${d.member.policy}</span>
+        </div>
+
+        <button class="sc-cta" data-action="next">Connect to a doctor now</button>
+        <button class="sc-cta outline" data-action="next">Or, schedule a visit</button>
+      </div>`,
+    hint: "Tap “Connect to a doctor now”",
+  };
+}
+
+function screen_eligibility(d) {
+  return {
+    appbar: { title: "Quick screening", back: true, action: null },
+    body: `
+      <div class="screen-enter">
+        <div class="sc-eyebrow">Step 2 of 3 · 15 seconds</div>
+        <div class="sc-h sm">A few quick questions</div>
+        <div class="sc-sub">Helps our doctor decide what kind of care you need.</div>
+
+        <div class="sc-card success">
+          <div class="sc-card-t">✓ Your vitals self-check</div>
+          <div class="sc-card-d" style="margin-top: 8px;">
+            BP feels normal · No dizziness on standing<br>
+            Drinking some fluids · No confusion
+          </div>
+        </div>
+
+        <div class="sc-card success">
+          <div class="sc-card-t">✓ Your home setup</div>
+          <div class="sc-card-d" style="margin-top: 8px;">
+            ${d.member.first === "Anil" ? "Wife (caregiver) available" : "Husband (caregiver) available"}<br>
+            Apartment with AC, power backup<br>
+            Network hospital 6 km away
+          </div>
+        </div>
+
+        <div class="sc-card accent">
+          <div class="sc-card-t">💡 You may qualify for Home Care</div>
+          <div class="sc-card-d">A doctor will confirm in the next step.</div>
+        </div>
+
+        <button class="sc-cta" data-action="next">See my options</button>
+      </div>`,
+    hint: "Tap “See my options”",
+  };
+}
+
+function screen_homeCareOffer(d) {
+  return {
+    appbar: { title: "Your options", back: true, action: null },
+    body: `
+      <div class="screen-enter">
+        <div class="sc-eyebrow accent" style="color: var(--accent);">Recommended for you</div>
+        <div class="sc-h sm">Get treated at home</div>
+        <div class="sc-sub">Hospital-grade care for ${d.label.toLowerCase()}, delivered to your door.</div>
+
+        <div class="sc-card lav" style="padding: 18px;">
+          <div class="sc-card-t" style="font-size: 14px; margin-bottom: 8px;">🏠 Home Care · ${d.duration}</div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0;">
+            <div><div style="font-size: 10px; color: var(--muted); margin-bottom: 2px;">Doctor visits</div><div style="font-weight: 600; font-size: 13px;">${d.label === "Dengue" ? "Twice daily" : "Twice daily"}</div></div>
+            <div><div style="font-size: 10px; color: var(--muted); margin-bottom: 2px;">Nurse visits</div><div style="font-weight: 600; font-size: 13px;">Twice daily</div></div>
+            <div><div style="font-size: 10px; color: var(--muted); margin-bottom: 2px;">Labs</div><div style="font-weight: 600; font-size: 13px;">At home</div></div>
+            <div><div style="font-size: 10px; color: var(--muted); margin-bottom: 2px;">Medicines</div><div style="font-weight: 600; font-size: 13px;">Delivered</div></div>
+          </div>
+          <div style="background: white; border-radius: 8px; padding: 10px 12px; margin-top: 8px;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <span style="font-size: 11px; color: var(--muted);">Cashless via ${d.member.policy}</span>
+              <span style="font-family: var(--display); font-weight: 700; color: var(--accent); font-size: 16px;">₹0 to you</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc-section-h">Or — other options</div>
+        <div class="sc-card tight" style="opacity: 0.6;">
+          <div class="sc-card-t">🏥 Hospital admission</div>
+          <div class="sc-card-d">Standard cashless network</div>
+        </div>
+        <div class="sc-card tight" style="opacity: 0.6;">
+          <div class="sc-card-t">🚶 OPD only</div>
+          <div class="sc-card-d">Visit clinic for consults</div>
+        </div>
+
+        <button class="sc-cta" data-action="next">Start Home Care</button>
+      </div>`,
+    hint: "Tap “Start Home Care” to begin",
+  };
+}
+
+// STAGE 2 — ALLOCATE
+function screen_allocating(d) {
+  return {
+    appbar: { title: "Building your team", back: false, action: null },
+    body: `
+      <div class="screen-enter" style="text-align: center; padding-top: 40px;">
+        <div style="width: 80px; height: 80px; border-radius: 50%; background: var(--accent-soft); margin: 0 auto 24px; display: grid; place-items: center; animation: pulse 2s ease-in-out infinite;">
+          <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--accent);"></div>
+        </div>
+        <div class="sc-h sm" style="text-align: center;">Finding the right doctor & nurse</div>
+        <div class="sc-sub" style="text-align: center;">Matching by speciality, location, and availability</div>
+        <div style="margin-top: 24px;">
+          <div class="loading-dots"><span></span><span></span><span></span></div>
+        </div>
+
+        <div style="text-align: left; margin-top: 32px;">
+          <div class="sc-card success tight" style="display: flex; align-items: center; gap: 10px;">
+            <span>✓</span><span style="font-size: 12px;">Clinical fit · ${d.label === "Dengue" ? "Internal medicine + dengue experience" : "Internal/family medicine"}</span>
+          </div>
+          <div class="sc-card success tight" style="display: flex; align-items: center; gap: 10px;">
+            <span>✓</span><span style="font-size: 12px;">Geography · within ${d.label === "Dengue" ? "8" : "6"} km of your home</span>
+          </div>
+          <div class="sc-card success tight" style="display: flex; align-items: center; gap: 10px;">
+            <span>✓</span><span style="font-size: 12px;">Capacity · taking new patients</span>
+          </div>
+          <div class="sc-card accent tight" style="display: flex; align-items: center; gap: 10px;">
+            <div class="loading-dots"><span></span><span></span><span></span></div>
+            <span style="font-size: 12px;">Pairing dedicated nurse...</span>
+          </div>
+        </div>
+
+        <button class="sc-cta" data-action="next">Continue</button>
+      </div>`,
+    hint: "Auto-matching... Tap Continue to skip",
+  };
+}
+
+function screen_doctorMatched(d) {
+  return {
+    appbar: { title: "Your care team", back: true, action: null },
+    body: `
+      <div class="screen-enter">
+        <div class="sc-eyebrow success">✓ Matched in 12 minutes</div>
+        <div class="sc-h sm">${d.doctor.name} is on your case</div>
+        <div class="sc-sub">${d.doctor.spec} · ${d.doctor.exp} experience</div>
+
+        <div class="sc-card accent" style="display: flex; align-items: center; gap: 14px;">
+          <div class="av lg">${d.doctor.initial}</div>
+          <div style="flex: 1;">
+            <div style="font-weight: 700; font-size: 14px;">${d.doctor.name}</div>
+            <div style="font-size: 11px; color: var(--muted); margin: 2px 0 6px;">Treating Physician · Visit Care Pod</div>
+            <span class="sc-pill success">● Online now</span>
+          </div>
+        </div>
+
+        <div class="sc-section-h">Your nurse</div>
+        <div class="sc-card tight" style="display: flex; align-items: center; gap: 12px;">
+          <div class="av teal sm">${d.nurse.initial}</div>
+          <div style="flex: 1;">
+            <div style="font-weight: 600; font-size: 13px;">Nurse ${d.nurse.name}</div>
+            <div style="font-size: 11px; color: var(--muted);">GNM · arriving in 45 min for baseline visit</div>
+          </div>
+        </div>
+
+        <div class="sc-section-h">Coming up</div>
+        <div class="sc-card accent">
+          <div class="sc-card-t">📹 First video consult in 18 min</div>
+          <div class="sc-card-d">${d.doctor.first} will confirm diagnosis and walk you through the ${d.duration} plan.</div>
+        </div>
+
+        <button class="sc-cta" data-action="next">Join consult now</button>
+      </div>`,
+    hint: "Tap “Join consult now”",
+  };
+}
+
+function screen_firstConsult(d) {
+  return {
+    appbar: { title: "Video consult", back: true, action: "End" },
+    body: `
+      <div class="screen-enter">
+        <div style="background: var(--ink); border-radius: 14px; aspect-ratio: 9/16; max-height: 280px; position: relative; overflow: hidden; margin-bottom: 16px;">
+          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.4) 100%);"></div>
+          <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: white;">
+            <div class="av lg" style="background: var(--accent); margin: 0 auto 12px;">${d.doctor.initial}</div>
+            <div style="font-weight: 600; font-size: 14px;">${d.doctor.name}</div>
+            <div style="font-size: 11px; opacity: 0.7; margin-top: 4px;">● Live · 4:23</div>
+          </div>
+          <div style="position: absolute; bottom: 12px; right: 12px; width: 70px; height: 90px; background: var(--accent-soft); border-radius: 8px; display: grid; place-items: center; font-size: 10px; color: var(--accent); font-weight: 600;">You</div>
+          <div style="position: absolute; bottom: 12px; left: 12px; display: flex; gap: 8px;">
+            <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.2); display: grid; place-items: center; color: white;">🎤</div>
+            <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.2); display: grid; place-items: center; color: white;">📹</div>
+            <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--danger); display: grid; place-items: center; color: white;">✕</div>
+          </div>
+        </div>
+
+        <div class="sc-section-h">Diagnosis confirmed</div>
+        <div class="sc-card success">
+          <div class="sc-card-t">${d.diagnosis}</div>
+          <div class="sc-card-d">Treatment plan being prepared.</div>
+        </div>
+
+        <div class="sc-section-h">Your care plan</div>
+        <div class="sc-row"><span class="sc-row-k">Duration</span><span class="sc-row-v">${d.duration}</span></div>
+        <div class="sc-row"><span class="sc-row-k">Daily nurse visits</span><span class="sc-row-v">2× / day</span></div>
+        <div class="sc-row"><span class="sc-row-k">Doctor reviews</span><span class="sc-row-v">2× / day (tele)</span></div>
+        <div class="sc-row"><span class="sc-row-k">Personalized thresholds</span><span class="sc-row-v">${d.label === "Dengue" ? "SpO₂ ≥ 94%" : "HR ≤ 120"}</span></div>
+        <div class="sc-row"><span class="sc-row-k">Estimated cost</span><span class="sc-row-v" style="color: var(--accent);">${d.package} cashless</span></div>
+
+        <button class="sc-cta" data-action="next">Approve & continue</button>
+      </div>`,
+    hint: "Tap “Approve & continue”",
+  };
+}
+
+// STAGE 3 — PREAUTH
+function screen_preauthSubmit(d) {
+  return {
+    appbar: { title: "Sending to insurer", back: false, action: null },
+    body: `
+      <div class="screen-enter">
+        <div class="sc-eyebrow">Live status · ${d.member.policy}</div>
+        <div class="sc-h sm">Visit is handling your insurer paperwork</div>
+        <div class="sc-sub">Zero forms from your side. Watch live below.</div>
+
+        <div class="sc-card success">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <div class="sc-card-t">✓ Care plan submitted</div>
+              <div class="sc-card-d">T+0:54 from intake</div>
+            </div>
+            <span class="sc-pill success">Done</span>
+          </div>
+        </div>
+
+        <div class="sc-card accent">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <div class="sc-card-t">${d.member.policy} reviewing</div>
+              <div class="sc-card-d">SLA · response in 2 hours</div>
+            </div>
+            <div class="loading-dots"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+
+        <div class="sc-section-h">What we sent</div>
+        <div class="sc-card tight">
+          <div class="sc-card-t">📄 Care Plan + ICD-10 diagnosis</div>
+          <div class="sc-card-d">Treating doctor's prescription, rationale, ${d.duration} duration</div>
+        </div>
+        <div class="sc-card tight">
+          <div class="sc-card-t">🩸 Baseline lab reports</div>
+          <div class="sc-card-d">${d.label === "Dengue" ? "CBC, NS1, LFT" : "Electrolytes, RFT, CBC"}</div>
+        </div>
+        <div class="sc-card tight">
+          <div class="sc-card-t">🏥 Empanelled provider declaration</div>
+          <div class="sc-card-d">Visit Health · Network ID #VH-2024</div>
+        </div>
+
+        <button class="sc-cta" data-action="next">Continue</button>
+      </div>`,
+    hint: "Tap Continue — insurer reviewing",
+  };
+}
+
+function screen_preauthQuery(d) {
+  return {
+    appbar: { title: "One quick clarification", back: true, action: null },
+    body: `
+      <div class="screen-enter">
+        <div class="sc-eyebrow warn">Insurer query · T+1:22</div>
+        <div class="sc-h sm">${d.member.policy} asked for one detail</div>
+        <div class="sc-sub">Our Medical Officer is replying. You don't need to do anything.</div>
+
+        <div class="sc-card warn">
+          <div class="sc-card-t">📝 Query from insurer</div>
+          <div class="sc-card-d" style="font-style: italic; margin-top: 6px;">"Please share rationale for ${d.label === "Dengue" ? "home-care vs IPD given platelet at 142K" : "home-care vs IPD given moderate dehydration"} — supporting evidence."</div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 10px; margin: 18px 0 6px;">
+          <div class="av sm" style="background: var(--lavender);">MO</div>
+          <div style="flex: 1;">
+            <div style="font-weight: 600; font-size: 12px;">Visit Medical Officer</div>
+            <div style="font-size: 10px; color: var(--muted);">Responding now · SLA 30 min</div>
+          </div>
+          <span class="sc-pill accent">Live</span>
+        </div>
+
+        <div class="sc-card accent">
+          <div class="sc-card-d" style="font-size: 12px;">"Patient is hemodynamically stable, no warning signs. Platelet 142K with rising trend. Vitals BP 122/78, HR 92. Home environment suitable, caregiver 24×7, hospital 6 km away with pre-confirmed transfer plan. Treating Physician's full Care Plan attached."</div>
+        </div>
+
+        <div class="sc-section-h">Status</div>
+        <div class="sc-card tight" style="display: flex; justify-content: space-between; align-items: center;">
+          <div class="sc-card-t">Response sent · 28 min</div>
+          <span class="sc-pill success">✓ Done</span>
+        </div>
+
+        <button class="sc-cta" data-action="next">Continue</button>
+      </div>`,
+    hint: "Tap Continue — MO handled the query",
+  };
+}
+
+function screen_preauthApproved(d) {
+  return {
+    appbar: { title: "Approved", back: false, action: null },
+    body: `
+      <div class="screen-enter">
+        <div style="background: var(--success-soft); border: 1px solid rgba(14,143,79,0.25); border-radius: 14px; padding: 20px; text-align: center; margin: 12px 0 18px;">
+          <div style="font-size: 32px; margin-bottom: 4px;">✓</div>
+          <div style="font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; color: var(--success);">Cashless approved</div>
+          <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">Approved in 1 hour 48 minutes</div>
+        </div>
+
+        <div class="sc-section-h">Authorization details</div>
+        <div class="sc-row"><span class="sc-row-k">AL Number</span><span class="sc-row-v">${d.al}</span></div>
+        <div class="sc-row"><span class="sc-row-k">Diagnosis</span><span class="sc-row-v" style="font-size: 11px; text-align: right;">${d.diagnosis.split('(')[0]}</span></div>
+        <div class="sc-row"><span class="sc-row-k">Package</span><span class="sc-row-v">${d.package}</span></div>
+        <div class="sc-row"><span class="sc-row-k">Duration approved</span><span class="sc-row-v">${d.duration}</span></div>
+        <div class="sc-row"><span class="sc-row-k">Your share</span><span class="sc-row-v" style="color: var(--success);">₹0</span></div>
+
+        <div class="sc-card success" style="margin-top: 16px;">
+          <div class="sc-card-t">🏠 ${d.nurse.name} is on the way</div>
+          <div class="sc-card-d">Day-1 baseline visit · arriving in 45 min<br>${d.doctor.first} will join via video at the visit.</div>
+        </div>
+
+        <button class="sc-cta" data-action="next">Start my care</button>
+      </div>`,
+    hint: "Tap “Start my care”",
+  };
+}
+
+// STAGE 4 — TREAT
+function screen_todayPlan(d) {
+  return {
+    appbar: { title: "Today · Day 1", back: true, action: "Plan" },
+    body: `
+      <div class="screen-enter">
+        <div class="sc-eyebrow success">● Active · Home Care Pod</div>
+        <div class="sc-h sm">Your care today</div>
+        <div class="sc-sub">Tap any item to see details. Care team can be reached 24×7.</div>
+
+        <div class="sc-section-h">🩺 Doctor reviews</div>
+        <div class="sc-card tight tap">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div class="av sm">${d.doctor.initial}</div>
+            <div style="flex: 1;">
+              <div class="sc-card-t" style="margin-bottom: 0;">Morning · Done at 09:00</div>
+              <div class="sc-card-d">Plan confirmed, IV started</div>
+            </div>
+            <span class="sc-pill success">✓</span>
+          </div>
+        </div>
+        <div class="sc-card tight accent tap">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div class="av sm">${d.doctor.initial}</div>
+            <div style="flex: 1;">
+              <div class="sc-card-t" style="margin-bottom: 0;">Evening · 7:30 PM</div>
+              <div class="sc-card-d">Tele-consult with ${d.doctor.first}</div>
+            </div>
+            <span class="sc-pill accent">In 2h</span>
+          </div>
+        </div>
+
+        <div class="sc-section-h">🩹 Nurse visit</div>
+        <div class="sc-card tight tap">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div class="av teal sm">${d.nurse.initial}</div>
+            <div style="flex: 1;">
+              <div class="sc-card-t" style="margin-bottom: 0;">${d.label === "Dengue" ? "IV fluids + vitals + CBC sample" : "IV bolus + vitals + electrolytes"}</div>
+              <div class="sc-card-d">At home now · 30 min remaining</div>
+            </div>
+            <span class="sc-pill success">● Now</span>
+          </div>
+        </div>
+
+        <div class="sc-section-h">🧪 Lab samples</div>
+        <div class="sc-card tight">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <div class="sc-card-t" style="margin-bottom: 0;">Phlebotomist en route</div>
+              <div class="sc-card-d">Ravi · 1.2 km away</div>
+            </div>
+            <span class="sc-pill accent">8 min</span>
+          </div>
+        </div>
+
+        <div class="sc-section-h">💊 Pharmacy</div>
+        <div class="sc-card tight">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <div class="sc-card-t" style="margin-bottom: 0;">Medicines delivered</div>
+              <div class="sc-card-d">${d.label === "Dengue" ? "Paracetamol, ORS, IV fluids" : "ORS, Ondansetron, IV fluids"}</div>
+            </div>
+            <span class="sc-pill success">✓ Done</span>
+          </div>
+        </div>
+
+        <button class="sc-cta" data-action="next">Track phlebotomist</button>
+      </div>`,
+    hint: "Tap “Track phlebotomist”",
+  };
+}
+
+function screen_phleboMap(d) {
+  return {
+    appbar: { title: "Phlebotomist en route", back: true, action: "Call" },
+    body: `
+      <div class="screen-enter">
+        <div class="live-map">
+          <svg class="streets" viewBox="0 0 300 140" preserveAspectRatio="none">
+            <path d="M 20 30 L 280 25" stroke="#0F62FE" stroke-width="1" fill="none" opacity="0.3"/>
+            <path d="M 0 60 L 300 70" stroke="#0F62FE" stroke-width="1" fill="none" opacity="0.3"/>
+            <path d="M 30 110 L 270 105" stroke="#0F62FE" stroke-width="1" fill="none" opacity="0.3"/>
+            <path d="M 80 0 L 75 140" stroke="#0F62FE" stroke-width="1" fill="none" opacity="0.3"/>
+            <path d="M 180 0 L 185 140" stroke="#0F62FE" stroke-width="1" fill="none" opacity="0.3"/>
+            <path d="M 40 95 Q 100 50 170 65 T 270 50" stroke="#0F62FE" stroke-width="2.5" fill="none" stroke-dasharray="5,4" opacity="0.7"/>
+          </svg>
+          <div class="map-pin" style="left: 14%; top: 70%;"></div>
+          <div class="map-pulse" style="left: 14%; top: 70%;"></div>
+          <div class="map-pin home" style="left: 88%; top: 38%;"></div>
+          <div class="map-label" style="left: 14%; top: 70%; transform: translate(-50%, -200%); color: var(--accent);">Ravi · 1.2 km</div>
+          <div class="map-label" style="left: 88%; top: 38%; transform: translate(-50%, -200%); color: var(--ink);">🏠 Your home</div>
+        </div>
+
+        <div class="sc-card accent" style="display: flex; align-items: center; gap: 12px;">
+          <div class="av sm">RC</div>
+          <div style="flex: 1;">
+            <div class="sc-card-t" style="margin-bottom: 2px;">Ravi Chauhan</div>
+            <div class="sc-card-d">Phlebotomist · ★ 4.9</div>
+          </div>
+          <span class="sc-pill accent">8 min</span>
+        </div>
+
+        <div class="sc-section-h">Sample being collected</div>
+        <div class="sc-card tight">
+          <div class="sc-card-t">🧪 ${d.label === "Dengue" ? "CBC + Hematocrit" : "Serum Electrolytes + RFT"}</div>
+          <div class="sc-card-d">Report expected by 3:00 PM today</div>
+        </div>
+        <div class="sc-card tight">
+          <div class="sc-card-t">🧪 ${d.label === "Dengue" ? "LFT panel" : "CBC"}</div>
+          <div class="sc-card-d">Same sample</div>
+        </div>
+
+        <button class="sc-cta" data-action="next">Got it</button>
+      </div>`,
+    hint: "Tap “Got it” to continue",
+  };
+}
+
+function screen_pharmacy(d) {
+  return {
+    appbar: { title: "Your medicines", back: true, action: "Receipt" },
+    body: `
+      <div class="screen-enter">
+        <div class="sc-eyebrow success">✓ Delivered · cashless</div>
+        <div class="sc-h sm">${d.label === "Dengue" ? "5 medicines for the next 24 hrs" : "6 items for the next 24 hrs"}</div>
+        <div class="sc-sub">Nurse ${d.nurse.name} has signed receipt. Stock at home: 24-hour buffer.</div>
+
+        ${d.label === "Dengue" ? `
+        <div class="sc-card">
+          <div class="sc-card-t">💊 Paracetamol 650 mg</div>
+          <div class="sc-card-d">1 tab every 6 hours if fever · 10 tablets delivered<br><strong style="color: var(--danger);">⚠ Strictly no Ibuprofen, Aspirin, Diclofenac</strong></div>
+        </div>
+        <div class="sc-card">
+          <div class="sc-card-t">💉 Ringer's Lactate · IV bag 500 ml × 4</div>
+          <div class="sc-card-d">Maintenance fluids · administered by nurse</div>
+        </div>
+        <div class="sc-card">
+          <div class="sc-card-t">💊 Ondansetron 4 mg</div>
+          <div class="sc-card-d">As needed for nausea · 6 tablets</div>
+        </div>
+        <div class="sc-card">
+          <div class="sc-card-t">🥤 ORS sachets × 8</div>
+          <div class="sc-card-d">Mix one in 200 ml water · sip slowly</div>
+        </div>
+        ` : `
+        <div class="sc-card">
+          <div class="sc-card-t">💉 Normal Saline · IV bag 1L × 2</div>
+          <div class="sc-card-d">Bolus for rehydration · administered by nurse</div>
+        </div>
+        <div class="sc-card">
+          <div class="sc-card-t">💊 Ondansetron 4 mg</div>
+          <div class="sc-card-d">1 tab every 8 hours · 10 tablets</div>
+        </div>
+        <div class="sc-card">
+          <div class="sc-card-t">💊 Racecadotril 100 mg</div>
+          <div class="sc-card-d">For diarrhea · 9 tablets</div>
+        </div>
+        <div class="sc-card">
+          <div class="sc-card-t">💊 Probiotic sachets</div>
+          <div class="sc-card-d">Saccharomyces · once daily × 5</div>
+        </div>
+        <div class="sc-card">
+          <div class="sc-card-t">🥤 ORS sachets × 10</div>
+          <div class="sc-card-d">After every loose stool</div>
+        </div>
+        `}
+
+        <div class="sc-row"><span class="sc-row-k">Pharmacy partner</span><span class="sc-row-v">Visit Network Rx</span></div>
+        <div class="sc-row"><span class="sc-row-k">Cost</span><span class="sc-row-v" style="color: var(--success);">Cashless</span></div>
+
+        <button class="sc-cta" data-action="next">View today's vitals</button>
+      </div>`,
+    hint: "Tap “View today's vitals”",
+  };
+}
+
+// STAGE 5 — MONITOR
+function screen_vitals(d) {
+  const v = d.label === "Dengue"
+    ? { temp: "38.4", tempCls: "warn", hr: "94", bp: "118/76", spo2: "98" }
+    : { temp: "37.2", tempCls: "ok", hr: "88", bp: "112/72", spo2: "98" };
+
+  return {
+    appbar: { title: d.monitorDayLabel, back: true, action: "Trends" },
+    body: `
+      <div class="screen-enter">
+        <div class="sc-eyebrow">Last reading · 14 min ago by ${d.nurse.name}</div>
+        <div class="sc-h sm">Your numbers look ${d.label === "Dengue" ? "okay" : "improving"}</div>
+        <div class="sc-sub">${d.doctor.first} reviewed these. Plan continues unchanged.</div>
+
+        <div class="vital-grid">
+          <div class="vital">
+            <div class="vital-l">Temperature</div>
+            <div class="vital-v ${v.tempCls}">${v.temp}<small>°C</small></div>
+          </div>
+          <div class="vital">
+            <div class="vital-l">Heart rate</div>
+            <div class="vital-v ok">${v.hr}<small>bpm</small></div>
+          </div>
+          <div class="vital">
+            <div class="vital-l">BP</div>
+            <div class="vital-v ok">${v.bp}</div>
+          </div>
+          <div class="vital">
+            <div class="vital-l">SpO₂</div>
+            <div class="vital-v ok">${v.spo2}<small>%</small></div>
+          </div>
+        </div>
+
+        <div class="mini-chart">
+          <div class="mc-head">
+            <span class="mc-l">${d.keyVital.l}</span>
+            <span class="mc-trend up">trending up</span>
+          </div>
+          <div class="mc-v">${d.keyVital.v}<small> ${d.keyVital.unit}</small></div>
+          <svg viewBox="0 0 280 60" style="margin-top: 8px; width: 100%; height: 60px;">
+            ${d.label === "Dengue"
+              ? '<polyline fill="none" stroke="#0F62FE" stroke-width="2.5" points="0,18 40,22 80,28 120,38 160,50 200,42 240,28 280,18"/>'
+              : '<polyline fill="none" stroke="#0F62FE" stroke-width="2.5" points="0,52 40,46 80,40 120,32 160,24 200,18 240,14 280,12"/>'
+            }
+            ${[0,40,80,120,160,200,240,280].map((x,i) => `<circle cx="${x}" cy="${
+              d.label === "Dengue" ? [18,22,28,38,50,42,28,18][i] : [52,46,40,32,24,18,14,12][i]
+            }" r="3.5" fill="#0F62FE"/>`).join('')}
+          </svg>
+          <div style="display: flex; justify-content: space-between; margin-top: 6px; font-size: 9px; color: var(--muted);">
+            ${(d.label === "Dengue" ? ["D1","D2","D3","D4","D5","D6","D7","Now"] : ["AM","PM","AM","PM","AM","PM","AM","Now"]).map(l => `<span>${l}</span>`).join('')}
+          </div>
+        </div>
+
+        <div class="sc-card success">
+          <div class="sc-card-t">✓ Within safe range</div>
+          <div class="sc-card-d">No red flags detected. Continue the plan.</div>
+        </div>
+
+        <div class="sc-section-h">Next today</div>
+        <div class="sc-card tight">
+          <div class="sc-card-t" style="font-size: 12px;">6:00 PM · Next vitals check</div>
+        </div>
+        <div class="sc-card tight">
+          <div class="sc-card-t" style="font-size: 12px;">7:30 PM · Doctor tele-review</div>
+        </div>
+
+        <button class="sc-cta" data-action="next">See lab reports</button>
+      </div>`,
+    hint: "Tap “See lab reports”",
+  };
+}
+
+function screen_labReport(d) {
+  return {
+    appbar: { title: "Lab reports · Day " + d.monitorDay, back: true, action: "Share" },
+    body: `
+      <div class="screen-enter">
+        <div class="sc-eyebrow success">Released 2 hrs ago · auto-shared with ${d.doctor.first}</div>
+        <div class="sc-h sm">Today's results</div>
+        <div class="sc-sub">${d.doctor.first} will discuss anything important in the evening review.</div>
+
+        ${d.label === "Dengue" ? `
+        <div class="sc-card">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;">
+            <div class="sc-card-t" style="margin-bottom: 0;">CBC · Day 4</div>
+            <span class="sc-pill success">All values OK</span>
+          </div>
+          <div class="sc-row"><span class="sc-row-k">Platelet count</span><span class="sc-row-v" style="color: var(--success);">98 × 10³/μL ↑</span></div>
+          <div class="sc-row"><span class="sc-row-k">Hematocrit</span><span class="sc-row-v">42.1%</span></div>
+          <div class="sc-row"><span class="sc-row-k">WBC</span><span class="sc-row-v">5,200/μL</span></div>
+          <div class="sc-row"><span class="sc-row-k">Hemoglobin</span><span class="sc-row-v">13.8 g/dL</span></div>
+        </div>
+        <div class="sc-card">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;">
+            <div class="sc-card-t" style="margin-bottom: 0;">LFT · Day 4</div>
+            <span class="sc-pill warn">Mild rise · expected</span>
+          </div>
+          <div class="sc-row"><span class="sc-row-k">SGPT</span><span class="sc-row-v" style="color: var(--warn);">68 U/L</span></div>
+          <div class="sc-row"><span class="sc-row-k">SGOT</span><span class="sc-row-v" style="color: var(--warn);">82 U/L</span></div>
+          <div class="sc-row"><span class="sc-row-k">Bilirubin total</span><span class="sc-row-v">0.9 mg/dL</span></div>
+        </div>
+        ` : `
+        <div class="sc-card">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;">
+            <div class="sc-card-t" style="margin-bottom: 0;">Serum Electrolytes · Day 2</div>
+            <span class="sc-pill warn">Mild low Na · monitor</span>
+          </div>
+          <div class="sc-row"><span class="sc-row-k">Sodium</span><span class="sc-row-v" style="color: var(--warn);">132 mmol/L</span></div>
+          <div class="sc-row"><span class="sc-row-k">Potassium</span><span class="sc-row-v">3.6 mmol/L</span></div>
+          <div class="sc-row"><span class="sc-row-k">Chloride</span><span class="sc-row-v">98 mmol/L</span></div>
+        </div>
+        <div class="sc-card">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;">
+            <div class="sc-card-t" style="margin-bottom: 0;">Urea & Creatinine · Day 2</div>
+            <span class="sc-pill success">Within range</span>
+          </div>
+          <div class="sc-row"><span class="sc-row-k">Urea</span><span class="sc-row-v">28 mg/dL</span></div>
+          <div class="sc-row"><span class="sc-row-k">Creatinine</span><span class="sc-row-v">0.9 mg/dL</span></div>
+        </div>
+        `}
+
+        <div class="sc-card accent" style="margin-top: 12px;">
+          <div class="sc-card-t">📤 Auto-shared with ${d.member.policy}</div>
+          <div class="sc-card-d">Reports attached to today's insurer feed.</div>
+        </div>
+
+        <button class="sc-cta" data-action="next">See doctor's note</button>
+      </div>`,
+    hint: "Tap “See doctor's note”",
+  };
+}
+
+function screen_doctorReview(d) {
+  return {
+    appbar: { title: "Doctor's review", back: true, action: null },
+    body: `
+      <div class="screen-enter">
+        <div class="sc-eyebrow">Tele-review · ${d.monitorDayLabel}</div>
+        <div class="sc-h sm">${d.doctor.first}'s note for today</div>
+
+        <div class="sc-card" style="display: flex; align-items: flex-start; gap: 12px;">
+          <div class="av sm">${d.doctor.initial}</div>
+          <div style="flex: 1;">
+            <div style="font-weight: 600; font-size: 12px;">${d.doctor.name}</div>
+            <div style="font-size: 10px; color: var(--muted); margin-bottom: 8px;">${d.monitorDayLabel} · Evening review</div>
+            <div class="sc-card-d">${d.label === "Dengue"
+              ? "\"Anil is on the expected dengue trajectory. Fever defervescing, platelet rising to 98K, hematocrit stable. Continue paracetamol PRN, IV fluids at maintenance, no NSAIDs. Watch for warning signs in next 24 hrs. LFT mildly elevated, expected, will repeat at D6.\""
+              : "\"Meera is improving. Vomiting frequency down from 8 to 2 in last 24 hrs, oral intake resuming. Sodium 132 — borderline low but trending up with rehydration. Continue current regimen, ondansetron PRN, push oral fluids. Repeat electrolytes D3.\""}</div>
+          </div>
+        </div>
+
+        <div class="sc-section-h">Today's plan adjustments</div>
+        <div class="sc-card success">
+          <div class="sc-card-t">✓ No changes needed</div>
+          <div class="sc-card-d">Patient on track. Continue per protocol.</div>
+        </div>
+
+        <div class="sc-section-h">Family briefing today</div>
+        <div class="sc-card warn">
+          <div class="sc-card-t">⚠ Watch for warning signs</div>
+          <div class="sc-card-d">${d.label === "Dengue"
+            ? "Severe abdominal pain · persistent vomiting · bleeding gums · lethargy · restlessness — call us immediately."
+            : "Inability to keep any fluids down · severe dizziness · confusion · blood in stool · less than half normal urine — call us immediately."}</div>
+        </div>
+
+        <button class="sc-cta danger" data-action="next">⚠ Simulate red-flag event</button>
+        <button class="sc-cta outline" data-action="skip-escalate">Continue without red-flag</button>
+      </div>`,
+    hint: "Tap “Simulate red-flag” to see escalation flow",
+  };
+}
+
+// STAGE 6 — ESCALATE
+function screen_redFlag(d) {
+  return {
+    appbar: { title: "🚨 Alert", back: false, action: null },
+    body: `
+      <div class="screen-enter">
+        <div class="sc-eyebrow danger">Red flag detected · ${d.label === "Dengue" ? "Day 5 · 09:14 AM" : "Day 2 · 11:02 AM"}</div>
+        <div class="sc-h sm">Your doctor needs to see you now</div>
+        <div class="sc-sub">${d.label === "Dengue"
+          ? "Platelet dropped to 68K and you reported abdominal pain. ${d.doctor.first} and our on-call Medical Officer are on the case."
+          : `Sodium 128, vomiting hasn't stopped despite anti-emetic. ${d.doctor.first} and our on-call Medical Officer are on the case.`}</div>
+
+        <div class="sc-card danger" style="border-width: 2px;">
+          <div class="sc-card-t">⚠ Level-3 escalation activated</div>
+          <div class="sc-card-d">${d.label === "Dengue"
+            ? "Risk · dengue with warning signs (severe abdominal pain + platelet drop + hematocrit rise)."
+            : "Risk · severe hyponatremia + persistent vomiting + suspected pre-renal AKI."}</div>
+        </div>
+
+        <div class="sc-section-h">What just happened</div>
+        ${d.label === "Dengue" ? `
+        <div class="vital-grid">
+          <div class="vital">
+            <div class="vital-l">Platelet</div>
+            <div class="vital-v danger">68<small> × 10³/μL ↓</small></div>
+            <div class="vital-d" style="color: var(--danger);">Was 98 yesterday</div>
+          </div>
+          <div class="vital">
+            <div class="vital-l">Hematocrit</div>
+            <div class="vital-v warn">46.2<small>%</small></div>
+            <div class="vital-d" style="color: var(--warn);">Was 42.1 yesterday</div>
+          </div>
+        </div>
+        ` : `
+        <div class="vital-grid">
+          <div class="vital">
+            <div class="vital-l">Sodium</div>
+            <div class="vital-v danger">128<small> mmol/L</small></div>
+            <div class="vital-d" style="color: var(--danger);">Was 132 yesterday</div>
+          </div>
+          <div class="vital">
+            <div class="vital-l">Creatinine</div>
+            <div class="vital-v warn">1.4<small> mg/dL</small></div>
+            <div class="vital-d" style="color: var(--warn);">Was 0.9 yesterday</div>
+          </div>
+        </div>
+        `}
+
+        <button class="sc-cta danger" data-action="next">Get help now</button>
+      </div>`,
+    hint: "Tap “Get help now”",
+  };
+}
+
+function screen_moReview(d) {
+  return {
+    appbar: { title: "Help is coming", back: false, action: null },
+    body: `
+      <div class="screen-enter">
+        <div class="sc-eyebrow danger">● Level-3 escalation in motion · ${d.label === "Dengue" ? "0:42" : "0:38"} elapsed</div>
+        <div class="sc-h sm">3 things happening right now</div>
+
+        <div class="sc-card danger" style="display: flex; align-items: center; gap: 12px;">
+          <div class="av sm" style="background: var(--danger);">MO</div>
+          <div style="flex: 1;">
+            <div class="sc-card-t" style="margin-bottom: 2px;">1 · Medical Officer reviewing</div>
+            <div class="sc-card-d">SLA · response in 5 min</div>
+          </div>
+          <span class="sc-pill danger">Active</span>
+        </div>
+
+        <div class="sc-card warn" style="display: flex; align-items: center; gap: 12px;">
+          <div class="av sm warn">🚑</div>
+          <div style="flex: 1;">
+            <div class="sc-card-t" style="margin-bottom: 2px;">2 · Ambulance dispatched</div>
+            <div class="sc-card-d">${d.nextHospital} · 8 min ETA</div>
+          </div>
+          <span class="sc-pill warn">En route</span>
+        </div>
+
+        <div class="sc-card accent" style="display: flex; align-items: center; gap: 12px;">
+          <div class="av sm">🏥</div>
+          <div style="flex: 1;">
+            <div class="sc-card-t" style="margin-bottom: 2px;">3 · ER alerted at ${d.nextHospital.split('·')[0].trim()}</div>
+            <div class="sc-card-d">Hand-off note prepared · cashless IPD ready</div>
+          </div>
+          <span class="sc-pill accent">Ready</span>
+        </div>
+
+        <div class="sc-section-h">${d.member.policy} notified</div>
+        <div class="sc-card tight" style="display: flex; align-items: center; gap: 10px;">
+          <div class="av sm ink">IN</div>
+          <div style="flex: 1;">
+            <div class="sc-card-t" style="margin-bottom: 0;">Emergency desk alerted</div>
+            <div class="sc-card-d">Cashless conversion to IPD in flight</div>
+          </div>
+          <span class="sc-pill success">✓ Done</span>
+        </div>
+
+        <div class="sc-card lav" style="margin-top: 14px;">
+          <div class="sc-card-t">📞 Stay on the line</div>
+          <div class="sc-card-d">${d.doctor.first} is calling you in a moment. Keep your phone unlocked.</div>
+        </div>
+
+        <button class="sc-cta danger" data-action="next">Call ${d.doctor.first} directly</button>
+      </div>`,
+    hint: "Tap “Call doctor directly”",
+  };
+}
+
+function screen_ambulance(d) {
+  return {
+    appbar: { title: "Ambulance arriving", back: false, action: null },
+    body: `
+      <div class="screen-enter">
+        <div class="live-map">
+          <svg class="streets" viewBox="0 0 300 140" preserveAspectRatio="none">
+            <path d="M 20 30 L 280 25" stroke="#C0322B" stroke-width="1" fill="none" opacity="0.3"/>
+            <path d="M 0 60 L 300 70" stroke="#C0322B" stroke-width="1" fill="none" opacity="0.3"/>
+            <path d="M 30 110 L 270 105" stroke="#C0322B" stroke-width="1" fill="none" opacity="0.3"/>
+            <path d="M 50 95 Q 110 50 180 65 T 270 50" stroke="#C0322B" stroke-width="2.5" fill="none" stroke-dasharray="5,4" opacity="0.8"/>
+          </svg>
+          <div class="map-pin" style="left: 25%; top: 65%; background: var(--danger);"></div>
+          <div class="map-pulse" style="left: 25%; top: 65%; border-color: var(--danger);"></div>
+          <div class="map-pin home" style="left: 88%; top: 38%;"></div>
+          <div class="map-label" style="left: 25%; top: 65%; transform: translate(-50%, -200%); color: var(--danger);">🚑 4 min away</div>
+          <div class="map-label" style="left: 88%; top: 38%; transform: translate(-50%, -200%); color: var(--ink);">🏠 Your home</div>
+        </div>
+
+        <div class="sc-card danger" style="display: flex; align-items: center; gap: 12px;">
+          <div class="av sm" style="background: var(--danger);">🚑</div>
+          <div style="flex: 1;">
+            <div class="sc-card-t" style="margin-bottom: 2px;">Network ambulance · 4 min</div>
+            <div class="sc-card-d">Crew · paramedic + driver · ETA 11:18 AM</div>
+          </div>
+          <span class="sc-pill danger">4 min</span>
+        </div>
+
+        <div class="sc-section-h">What to do now</div>
+        <div class="sc-card">
+          <div class="sc-card-t">1 · Keep ${d.member.first} calm and seated</div>
+          <div class="sc-card-d">Don't give food or drink until paramedic clears</div>
+        </div>
+        <div class="sc-card">
+          <div class="sc-card-t">2 · Gather essentials</div>
+          <div class="sc-card-d">Policy card · ID · current medicines · phone charger</div>
+        </div>
+        <div class="sc-card">
+          <div class="sc-card-t">3 · Open the gate</div>
+          <div class="sc-card-d">Paramedic will call when 200m away</div>
+        </div>
+
+        <div class="sc-card success">
+          <div class="sc-card-t">✓ Hand-off note ready</div>
+          <div class="sc-card-d">All vitals, drugs given, latest reports already sent to ER. ${d.doctor.first} is on a call with the receiving doctor.</div>
+        </div>
+
+        <button class="sc-cta" data-action="next">Continue</button>
+      </div>`,
+    hint: "Tap Continue — paramedic arriving",
+  };
+}
+
+function screen_ipdConversion(d) {
+  return {
+    appbar: { title: "Hospital admission", back: false, action: null },
+    body: `
+      <div class="screen-enter">
+        <div class="sc-eyebrow accent">${d.nextHospital.split('·')[0].trim()} · ER · 11:24 AM</div>
+        <div class="sc-h sm">${d.member.first} is in safe hands</div>
+        <div class="sc-sub">IPD admission cleared by ${d.member.policy} · cashless · zero forms.</div>
+
+        <div class="sc-card success">
+          <div class="sc-card-t">✓ Cashless IPD approved</div>
+          <div class="sc-card-d">New AL Number: ${d.label === "Dengue" ? "AL-2026-D-08842-IPD" : "AL-2026-A-11763-IPD"}<br>Converted from home care in 28 minutes</div>
+        </div>
+
+        <div class="sc-section-h">Care continuity</div>
+        <div class="sc-card tight">
+          <div class="sc-card-t">📄 Full home-care record handed over</div>
+          <div class="sc-card-d">${d.label === "Dengue" ? "5" : "2"} days of vitals · all labs · all drugs given · doctor's notes</div>
+        </div>
+        <div class="sc-card tight">
+          <div class="sc-card-t">👨‍⚕️ ${d.doctor.first} briefed admitting consultant</div>
+          <div class="sc-card-d">Direct call · plan continuity discussed</div>
+        </div>
+        <div class="sc-card tight">
+          <div class="sc-card-t">💰 Home care invoice closing</div>
+          <div class="sc-card-d">Visit will raise final invoice for services delivered up to transfer</div>
+        </div>
+
+        <div class="sc-card accent">
+          <div class="sc-card-t">📞 We'll check in tomorrow</div>
+          <div class="sc-card-d">Visit Care Coordinator will call to confirm ${d.member.first}'s progress at the hospital.</div>
+        </div>
+
+        <button class="sc-cta" data-action="skip-back-to-monitor">Got it · resume daily care</button>
+      </div>`,
+    hint: "Tap to resume — for this demo, returning to non-escalation flow",
+  };
+}
+
+// STAGE 7 — MIS
+function screen_tracker(d) {
+  return {
+    appbar: { title: "Your tracker · " + d.monitorDayLabel, back: true, action: null },
+    body: `
+      <div class="screen-enter">
+        <div class="sc-eyebrow">Last update · 2 min ago</div>
+        <div class="sc-h sm">Day ${d.monitorDay} of ${d.days}</div>
+        <div class="sc-sub">Everything that happens at home today is logged and shared with ${d.member.policy} automatically.</div>
+
+        <div class="sc-card">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;">
+            <div>
+              <div class="vital-l">Cost consumed</div>
+              <div class="mc-v" style="margin-top: 4px;">${d.label === "Dengue" ? "₹8,900" : "₹6,150"}</div>
+            </div>
+            <div style="text-align: right;">
+              <div class="vital-l">Package cap</div>
+              <div style="font-family: var(--display); font-size: 14px; font-weight: 600; color: var(--muted); margin-top: 4px;">${d.package}</div>
+            </div>
+          </div>
+          <div class="prog">
+            <div class="prog-fill" style="width: ${d.label === "Dengue" ? "71%" : "61%"};"></div>
+          </div>
+          <div style="font-size: 10px; color: var(--muted); margin-top: 6px;">${d.label === "Dengue" ? "71% used · ₹3,600 balance" : "61% used · ₹3,850 balance"}</div>
+        </div>
+
+        <div class="sc-section-h">Today's log</div>
+        <div class="sc-card tight" style="display: flex; align-items: center; gap: 10px;">
+          <span class="sc-pill success" style="min-width: 56px; justify-content: center;">8:30 AM</span>
+          <div style="flex: 1; font-size: 12px;">Nurse vitals · IV fluids</div>
+          <span class="sc-pill success">✓</span>
+        </div>
+        <div class="sc-card tight" style="display: flex; align-items: center; gap: 10px;">
+          <span class="sc-pill success" style="min-width: 56px; justify-content: center;">9:00 AM</span>
+          <div style="flex: 1; font-size: 12px;">Dr. tele-review</div>
+          <span class="sc-pill success">✓</span>
+        </div>
+        <div class="sc-card tight" style="display: flex; align-items: center; gap: 10px;">
+          <span class="sc-pill success" style="min-width: 56px; justify-content: center;">10:30 AM</span>
+          <div style="flex: 1; font-size: 12px;">${d.label === "Dengue" ? "CBC sample collected" : "Lab report uploaded"}</div>
+          <span class="sc-pill success">✓</span>
+        </div>
+        <div class="sc-card tight accent" style="display: flex; align-items: center; gap: 10px;">
+          <span class="sc-pill accent" style="min-width: 56px; justify-content: center;">2:00 PM</span>
+          <div style="flex: 1; font-size: 12px;">Nurse afternoon visit</div>
+          <span class="sc-pill accent">Now</span>
+        </div>
+        <div class="sc-card tight" style="display: flex; align-items: center; gap: 10px;">
+          <span class="sc-pill neutral" style="min-width: 56px; justify-content: center;">7:30 PM</span>
+          <div style="flex: 1; font-size: 12px; color: var(--muted);">Evening tele-review</div>
+          <span class="sc-pill neutral">Soon</span>
+        </div>
+        <div class="sc-card tight" style="display: flex; align-items: center; gap: 10px;">
+          <span class="sc-pill neutral" style="min-width: 56px; justify-content: center;">10:00 PM</span>
+          <div style="flex: 1; font-size: 12px; color: var(--muted);">EOD report → insurer</div>
+          <span class="sc-pill neutral">Auto</span>
+        </div>
+
+        <button class="sc-cta" data-action="next">See insurer feed</button>
+      </div>`,
+    hint: "Tap “See insurer feed”",
+  };
+}
+
+function screen_insurerFeed(d) {
+  return {
+    appbar: { title: "Insurer updates", back: true, action: null },
+    body: `
+      <div class="screen-enter">
+        <div class="sc-eyebrow">Sent to ${d.member.policy}</div>
+        <div class="sc-h sm">Your insurer is in the loop</div>
+        <div class="sc-sub">Two scheduled feeds every day, plus instant updates on any concern.</div>
+
+        <div class="sc-card success">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <div class="sc-card-t">✓ Morning Brief sent</div>
+              <div class="sc-card-d">Today, 10:28 AM · 2 min before SLA</div>
+            </div>
+            <span class="sc-pill success">✓</span>
+          </div>
+        </div>
+
+        <div class="sc-card accent">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <div class="sc-card-t">📤 EOD Report — preparing</div>
+              <div class="sc-card-d">Will send by 10:00 PM tonight</div>
+            </div>
+            <span class="sc-pill accent">Auto</span>
+          </div>
+        </div>
+
+        <div class="sc-section-h">What insurer received today</div>
+        <div class="sc-card tight" style="font-size: 12px;">📊 Vitals chart (4× readings)</div>
+        <div class="sc-card tight" style="font-size: 12px;">🧪 Lab reports (${d.label === "Dengue" ? "CBC + LFT" : "Electrolytes + RFT"})</div>
+        <div class="sc-card tight" style="font-size: 12px;">💊 Drug administration log</div>
+        <div class="sc-card tight" style="font-size: 12px;">📝 ${d.doctor.first}'s SOAP notes (AM + PM)</div>
+        <div class="sc-card tight" style="font-size: 12px;">💰 Running cost: ${d.label === "Dengue" ? "₹8,900" : "₹6,150"} / ${d.package}</div>
+
+        <div class="sc-card lav">
+          <div class="sc-card-t">⚡ Event-based alerts</div>
+          <div class="sc-card-d">Any vitals breach triggers an instant insurer ping in &lt; 30 min — outside scheduled feeds.</div>
+        </div>
+
+        <button class="sc-cta" data-action="next">Skip to recovery day</button>
+      </div>`,
+    hint: "Tap to advance to recovery",
+  };
+}
+
+// STAGE 8 — COMPLETE
+function screen_complete(d) {
+  return {
+    appbar: { title: d.label === "Dengue" ? "Day 7 · Final review" : "Day 5 · Final review", back: true, action: null },
+    body: `
+      <div class="screen-enter">
+        <div style="background: var(--success-soft); border: 1px solid rgba(14,143,79,0.25); border-radius: 14px; padding: 22px; text-align: center; margin: 12px 0 18px;">
+          <div style="font-size: 36px; margin-bottom: 8px;">🎉</div>
+          <div style="font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; color: var(--success);">You're cleared!</div>
+          <div style="font-size: 12px; color: var(--muted); margin-top: 4px;">${d.doctor.first} signed off your discharge.</div>
+        </div>
+
+        <div class="sc-section-h">Exit checklist (${d.label === "Dengue" ? "7" : "7"}/${d.label === "Dengue" ? "7" : "7"} ✓)</div>
+        ${(d.label === "Dengue"
+          ? ["Afebrile ≥ 48 hrs", "Platelets > 100K, rising trend", "Hematocrit stable", "Hemodynamics stable", "Oral intake adequate", "No warning signs", "LFT trending down"]
+          : ["Vomiting-free 24 hrs", "Stool ≤ 2/day, formed", "Hydration restored", "Hemodynamics stable", "Electrolytes normal", "Renal function normal", "Ambulating independently"]
+        ).map(c => `
+          <div class="sc-card tight success" style="display: flex; align-items: center; gap: 10px;">
+            <span style="color: var(--success); font-weight: 700;">✓</span>
+            <span style="font-size: 12.5px;">${c}</span>
+          </div>
+        `).join('')}
+
+        <button class="sc-cta" data-action="next">Get my recovery plan</button>
+      </div>`,
+    hint: "Tap “Get my recovery plan”",
+  };
+}
+
+function screen_followUp(d) {
+  return {
+    appbar: { title: "Recovery plan", back: true, action: "Save PDF" },
+    body: `
+      <div class="screen-enter">
+        <div class="sc-eyebrow">For the next 7–14 days</div>
+        <div class="sc-h sm">Take it easy, ${d.member.first}</div>
+        <div class="sc-sub">${d.doctor.first}'s instructions for full recovery.</div>
+
+        <div class="sc-section-h">Watch for (next 7 days)</div>
+        <div class="sc-card warn">
+          <div class="sc-card-t">⚠ Call us if you see</div>
+          <div class="sc-card-d">${d.label === "Dengue"
+            ? "Any new fever · severe abdominal pain · bleeding gums or nose · unusual fatigue · rash"
+            : "Return of vomiting/diarrhea · weakness or dizziness · reduced urine · any fever above 38°C"}</div>
+        </div>
+
+        <div class="sc-section-h">Diet & lifestyle</div>
+        <div class="sc-card tight">
+          <div class="sc-card-t">🍲 ${d.label === "Dengue" ? "Light, easy-to-digest food for 5 days" : "BRAT diet first 2 days, then normal gradually"}</div>
+          <div class="sc-card-d">${d.label === "Dengue" ? "Plenty of fluids · papaya leaf extract optional" : "Lots of fluids · ORS for next 3 days · avoid dairy initially"}</div>
+        </div>
+        <div class="sc-card tight">
+          <div class="sc-card-t">🛌 Rest fully for 5 days</div>
+          <div class="sc-card-d">Office/school WFH for 7 days · no gym for 14 days</div>
+        </div>
+
+        <div class="sc-section-h">Follow-up</div>
+        <div class="sc-card accent">
+          <div class="sc-card-t">${d.label === "Dengue" ? "Repeat CBC at Day 14" : "No follow-up needed unless recurrence"}</div>
+          <div class="sc-card-d">${d.label === "Dengue" ? "Free tele-consult with ${d.doctor.first} pre-booked for Day 14" : "Free tele-consult available anytime in next 30 days"}</div>
+        </div>
+
+        <button class="sc-cta" data-action="next">Rate my care</button>
+      </div>`,
+    hint: "Tap “Rate my care”",
+  };
+}
+
+function screen_rate(d) {
+  return {
+    appbar: { title: "How was your care?", back: true, action: null },
+    body: `
+      <div class="screen-enter">
+        <div class="sc-h sm">How was your experience, ${d.member.first}?</div>
+        <div class="sc-sub">Your feedback helps us improve and gets shared with your care team.</div>
+
+        <div class="sc-card" style="text-align: center; padding: 30px 20px;">
+          <div style="font-size: 36px; letter-spacing: 4px; margin-bottom: 16px;">⭐⭐⭐⭐⭐</div>
+          <div style="font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -0.02em;">5.0 · Excellent</div>
+          <div style="font-size: 12px; color: var(--muted); margin-top: 4px;">Would recommend to a friend</div>
+        </div>
+
+        <div class="sc-section-h">Quick check</div>
+        <div class="sc-card tight" style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <div class="sc-card-t" style="margin-bottom: 0;">${d.doctor.name}</div>
+            <div class="sc-card-d">Treating Physician</div>
+          </div>
+          <span class="sc-pill success">⭐ 5.0</span>
+        </div>
+        <div class="sc-card tight" style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <div class="sc-card-t" style="margin-bottom: 0;">Nurse ${d.nurse.name}</div>
+            <div class="sc-card-d">Home Care Nurse</div>
+          </div>
+          <span class="sc-pill success">⭐ 5.0</span>
+        </div>
+        <div class="sc-card tight" style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <div class="sc-card-t" style="margin-bottom: 0;">Care Coordinator</div>
+            <div class="sc-card-d">Single point of contact</div>
+          </div>
+          <span class="sc-pill success">⭐ 5.0</span>
+        </div>
+
+        <div class="sc-card accent" style="margin-top: 12px;">
+          <div class="sc-card-d" style="font-style: italic;">"${d.label === "Dengue"
+            ? "Honestly couldn't believe I could be treated for dengue at home. ${d.doctor.first} and ${d.nurse.name} were excellent. Family didn't have to run around to a hospital."
+            : "Was so worried at first. Within 2 hours of calling Visit, an IV was running and I was being looked after. Far better than the chaos of an ER."}"</div>
+        </div>
+
+        <button class="sc-cta success" data-action="next">Submit feedback</button>
+      </div>`,
+    hint: "Tap “Submit feedback”",
+  };
+}
+
+// STAGE 9 — INVOICE
+function screen_invoice(d) {
+  return {
+    appbar: { title: "Your invoice", back: true, action: "Share" },
+    body: `
+      <div class="screen-enter">
+        <div class="sc-eyebrow success">Case closed · auto-generated</div>
+        <div class="sc-h sm">Final bill</div>
+        <div class="sc-sub">Invoice #VH-HC-${d.caseId.split('-').slice(1).join('-')} · sent to ${d.member.policy}</div>
+
+        <div class="sc-card">
+          <div class="sc-card-t" style="margin-bottom: 14px;">Itemized services</div>
+          ${d.finalLines.slice(0, 6).map(l => `
+            <div class="sc-row" style="padding: 8px 0;">
+              <span class="sc-row-k" style="font-size: 11px;">${l[0]}</span>
+              <span class="sc-row-v" style="font-size: 11px;">${l[1]}</span>
+            </div>
+          `).join('')}
+          <div class="sc-row" style="padding: 8px 0;">
+            <span class="sc-row-k" style="font-size: 11px; color: var(--muted); font-style: italic;">+ ${d.finalLines.length - 6} more items</span>
+            <span class="sc-row-v"></span>
+          </div>
+        </div>
+
+        <div class="sc-card success" style="display: flex; justify-content: space-between; align-items: baseline; padding: 18px;">
+          <div>
+            <div style="font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;">Package total</div>
+            <div style="font-size: 10px; color: var(--muted);">Pre-GST</div>
+          </div>
+          <div style="font-family: var(--display); font-weight: 700; font-size: 28px; letter-spacing: -0.02em; color: var(--accent);">${d.package}</div>
+        </div>
+
+        <div class="sc-row"><span class="sc-row-k">GST (18%)</span><span class="sc-row-v">${d.label === "Dengue" ? "₹2,250" : "₹1,800"}</span></div>
+        <div class="sc-row"><span class="sc-row-k">Billed to insurer</span><span class="sc-row-v" style="color: var(--accent);">${d.label === "Dengue" ? "₹14,750" : "₹11,800"}</span></div>
+        <div class="sc-row"><span class="sc-row-k">Your share</span><span class="sc-row-v" style="color: var(--success);">₹0</span></div>
+
+        <button class="sc-cta" data-action="next">Settle with insurer</button>
+      </div>`,
+    hint: "Tap “Settle with insurer”",
+  };
+}
+
+function screen_settled(d) {
+  return {
+    appbar: { title: "All done", back: false, action: null },
+    body: `
+      <div class="screen-enter">
+        <div style="background: linear-gradient(135deg, var(--success) 0%, #14a85f 100%); border-radius: 16px; padding: 30px 20px; text-align: center; color: white; margin: 12px 0 18px;">
+          <div style="font-size: 48px; margin-bottom: 12px;">✓</div>
+          <div style="font-family: var(--display); font-weight: 700; font-size: 24px; letter-spacing: -0.02em;">Cashless settled</div>
+          <div style="font-size: 14px; opacity: 0.9; margin-top: 6px;">₹0 from you · zero forms · zero stress</div>
+        </div>
+
+        <div class="sc-section-h">Final summary</div>
+        <div class="sc-row"><span class="sc-row-k">Treatment duration</span><span class="sc-row-v">${d.duration}</span></div>
+        <div class="sc-row"><span class="sc-row-k">Total billed</span><span class="sc-row-v">${d.label === "Dengue" ? "₹14,750" : "₹11,800"}</span></div>
+        <div class="sc-row"><span class="sc-row-k">Paid by insurer</span><span class="sc-row-v" style="color: var(--success);">${d.label === "Dengue" ? "₹14,750" : "₹11,800"}</span></div>
+        <div class="sc-row"><span class="sc-row-k">Your share</span><span class="sc-row-v" style="color: var(--success);">₹0</span></div>
+        <div class="sc-row"><span class="sc-row-k">vs. hospital IPD est.</span><span class="sc-row-v" style="color: var(--success);">${d.label === "Dengue" ? "~₹65K saved" : "~₹40K saved"}</span></div>
+
+        <div class="sc-section-h">Documents on file</div>
+        <div class="sc-card tight" style="display: flex; align-items: center; gap: 10px; font-size: 12px;">📄 Discharge summary</div>
+        <div class="sc-card tight" style="display: flex; align-items: center; gap: 10px; font-size: 12px;">📊 Day-wise monitoring chart</div>
+        <div class="sc-card tight" style="display: flex; align-items: center; gap: 10px; font-size: 12px;">🧪 All lab reports</div>
+        <div class="sc-card tight" style="display: flex; align-items: center; gap: 10px; font-size: 12px;">💊 Drug administration log</div>
+        <div class="sc-card tight" style="display: flex; align-items: center; gap: 10px; font-size: 12px;">📋 Pre-auth + approvals</div>
+
+        <div class="sc-card lav">
+          <div class="sc-card-t">💙 Thank you, ${d.member.first}</div>
+          <div class="sc-card-d">We'll see you only if you need us. Free tele-consult anytime — we're a tap away.</div>
+        </div>
+
+        <button class="sc-cta success" data-action="restart">↻ Replay this journey</button>
+        <button class="sc-cta outline" data-action="switch-condition">Try the other case</button>
+      </div>`,
+    hint: "Journey complete. Replay or switch case.",
+  };
+}
+
+// ============================================================
+// OPS PANEL RENDERERS (left side, per stage)
+// ============================================================
+const OPS = {
+  identify: (d) => `
+    <div class="ops-section">
+      <div class="ops-section-h">How this case entered Visit Home Care</div>
+      <div class="dual">
+        <div class="card card-accent">
+          <div class="card-h"><div class="card-h-ico accent">1</div>Visit OPD funnel</div>
+          <div class="card-body">${d.label === "Dengue"
+            ? "Tele-consult flags suspect dengue; CBC ordered, NS1 ordered."
+            : "Tele-consult flags moderate dehydration, IV rehydration indicated."}</div>
+        </div>
+        <div class="card">
+          <div class="card-h"><div class="card-h-ico">2</div>Insurer cashless OPD</div>
+          <div class="card-body">${d.member.policy} helpline identifies member as suitable for home-care, routes to Visit.</div>
+        </div>
+        <div class="card">
+          <div class="card-h"><div class="card-h-ico">3</div>Hospital pre-admission</div>
+          <div class="card-body">${d.label === "Dengue"
+            ? "Empanelled hospital triages stable dengue patient not needing IPD; refers to Visit."
+            : "ER stabilizes moderately dehydrated AGE patient; Visit accepts handoff."}</div>
+        </div>
+        <div class="card">
+          <div class="card-h"><div class="card-h-ico">4</div>Direct member request</div>
+          <div class="card-body">Member or family calls Visit with self-reported symptoms or external test report.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ops-section">
+      <div class="ops-section-h">Eligibility gate · run at intake</div>
+      <div class="dual">
+        <div class="card card-success">
+          <div class="card-h"><div class="card-h-ico success">✓</div>This case qualifies</div>
+          <ul class="card-list">
+            <li>Hemodynamically stable</li>
+            <li>No airway compromise</li>
+            <li>Home environment suitable + caregiver available 24×7</li>
+            <li>Emergency transport plan in place</li>
+            <li>Member consent recorded</li>
+          </ul>
+        </div>
+        <div class="card card-danger">
+          <div class="card-h"><div class="card-h-ico danger">✕</div>Hospital, not home care</div>
+          <ul class="card-list">
+            <li>Shock / hypotension / severe dehydration</li>
+            <li>Altered mental status</li>
+            <li>${d.label === "Dengue" ? "Mucosal bleed, lethargy, restlessness" : "Severe electrolyte derangement"}</li>
+            <li>Rapidly progressive disease</li>
+            <li>Need for transfusion or ICU monitoring</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="ops-section">
+      <div class="ops-section-h">Member profile · this case</div>
+      <div class="card">
+        <div class="kv"><div class="kv-k">Member</div><div class="kv-v">${d.member.name} · ${d.member.age}/${d.member.sex} · ${d.member.city}</div></div>
+        <div class="kv"><div class="kv-k">Policy</div><div class="kv-v">${d.member.policyFull}</div></div>
+        <div class="kv"><div class="kv-k">Phone</div><div class="kv-v">${d.member.phone}</div></div>
+        <div class="kv"><div class="kv-k">Presenting</div><div class="kv-v">${d.primarySymptom}</div></div>
+      </div>
+    </div>
+  `,
+
+  allocate: (d) => `
+    <div class="ops-section">
+      <div class="ops-section-h">Care Allocation Engine · 4-axis match</div>
+      <div class="card">
+        <div class="kv"><div class="kv-k">Clinical fit</div><div class="kv-v">${d.label === "Dengue" ? "Internal medicine + NVBDCP-trained + dengue caseload" : "Internal/family medicine + dehydration / IV titration"}</div></div>
+        <div class="kv"><div class="kv-k">Geography</div><div class="kv-v">Within ${d.label === "Dengue" ? "8" : "6"} km of member's home — in-person visit feasible in 60 min</div></div>
+        <div class="kv"><div class="kv-k">Capacity</div><div class="kv-v">Doctor load ≤ 8 active cases · ${d.label === "Dengue" ? "2.5" : "1.8"} hr tele bandwidth/day</div></div>
+        <div class="kv"><div class="kv-k">Nurse pairing</div><div class="kv-v">GNM-qualified, IV-cannulation certified, ${d.label === "Dengue" ? "dengue" : "AGE"} experience</div></div>
+      </div>
+    </div>
+
+    <div class="ops-section">
+      <div class="ops-section-h">SLA commitments</div>
+      <div class="dual">
+        <div class="card card-accent">
+          <div class="card-h"><div class="card-h-ico accent">⏱</div>15 min allocation</div>
+          <div class="card-body">Care Allocation Engine commits to allocating a Treating Physician within 15 minutes of case acceptance.</div>
+        </div>
+        <div class="card card-lav">
+          <div class="card-h"><div class="card-h-ico lav">📋</div>30 min first consult</div>
+          <div class="card-body">First tele-consult begins within 30 minutes of allocation. Day-1 baseline in-person visit booked the same day.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ops-section">
+      <div class="ops-section-h">Doctor's day-zero deliverables</div>
+      <div class="card">
+        <div class="kv"><div class="kv-k">First tele-consult</div><div class="kv-v">Diagnosis confirmed or refined, working diagnosis documented</div></div>
+        <div class="kv"><div class="kv-k">Prescription issued</div><div class="kv-v">Diagnosis, rationale for home care, duration, level of care, drug orders, lab orders</div></div>
+        <div class="kv"><div class="kv-k">Escalation thresholds</div><div class="kv-v">Personalized to member (SpO₂ floor, BP floor, HR ceiling)</div></div>
+        <div class="kv"><div class="kv-k">Care Plan signed</div><div class="kv-v">Attached to pre-auth submission</div></div>
+      </div>
+    </div>
+  `,
+
+  preauth: (d) => `
+    <div class="ops-section">
+      <div class="ops-section-h">Pre-Authorization workflow · 3 stages</div>
+      <div class="card">
+        <div class="kv"><div class="kv-k">Submission</div><div class="kv-v">Within 60 min of case acceptance · member ID, ICD-10 diagnosis, rationale, requested duration, package code, Care Plan</div></div>
+        <div class="kv"><div class="kv-k">Insurer SLA</div><div class="kv-v">Approval / query / denial within 2 working hours (4 hrs after-hours)</div></div>
+        <div class="kv"><div class="kv-k">Provisional Auth</div><div class="kv-v">If member symptomatic and decision pending, Day-0 stabilization visit on documented Provisional Auth — billing held until formal auth</div></div>
+        <div class="kv"><div class="kv-k">Query handling</div><div class="kv-v">Visit Medical Officer responds within 30 min with supporting clinical evidence</div></div>
+        <div class="kv"><div class="kv-k">Approval</div><div class="kv-v">AL number issued · package + duration locked · sub-limits noted</div></div>
+        <div class="kv"><div class="kv-k">Denial</div><div class="kv-v">Care Coordinator informs member; alternative pathways offered (OPD / IPD / self-pay); no reimbursement on home care per policy</div></div>
+      </div>
+    </div>
+
+    <div class="ops-section">
+      <div class="ops-section-h">Two additional insurer touchpoints (in-flight)</div>
+      <div class="dual">
+        <div class="card card-lav">
+          <div class="card-h"><div class="card-h-ico lav">↔</div>Continuation Concurrence</div>
+          <div class="card-body">If scope changes (extra investigation, new drug class, nursing upgrade), MO raises a Concurrence Request. Insurer responds in 2 hours. Until then, only originally approved scope is delivered.</div>
+        </div>
+        <div class="card card-warn">
+          <div class="card-h"><div class="card-h-ico warn">↻</div>Extension Request</div>
+          <div class="card-body">Submitted on final protocol day if exit criteria not met, with clinical status, evidence, proposed extra duration. On approval, revised AL issued with pro-rata billing.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ops-section">
+      <div class="ops-section-h">This case · pre-auth timeline</div>
+      <div class="card">
+        <div class="feed-item"><div class="feed-time">T+0:00</div><div class="feed-event">Case accepted on Tracker<small>HC ID: ${d.caseId}</small></div><div class="feed-pill fp-done">Done</div></div>
+        <div class="feed-item"><div class="feed-time">T+0:54</div><div class="feed-event">Pre-auth submitted<small>Care Plan + ICD-10 + baseline labs</small></div><div class="feed-pill fp-done">Done</div></div>
+        <div class="feed-item"><div class="feed-time">T+1:22</div><div class="feed-event">Insurer query · rationale<small>${d.member.policy} requested clinical evidence</small></div><div class="feed-pill fp-warn">Query</div></div>
+        <div class="feed-item"><div class="feed-time">T+1:50</div><div class="feed-event">MO response sent<small>28-min response · under SLA</small></div><div class="feed-pill fp-done">Done</div></div>
+        <div class="feed-item"><div class="feed-time">T+2:48</div><div class="feed-event">Approved · ${d.al}<small>Full duration, full package locked</small></div><div class="feed-pill fp-done">✓ AL</div></div>
+      </div>
+    </div>
+  `,
+
+  treat: (d) => `
+    <div class="ops-section">
+      <div class="ops-section-h">Four parallel streams · live during care</div>
+      <div class="card">
+        <div class="kv"><div class="kv-k">Doctor consultation</div><div class="kv-v">${d.label === "Dengue" ? "Twice daily (08:30, 19:30) · 3× in critical phase D4–D6" : "Twice daily (09:00, 19:30) · third review on Day-1 if vomiting"} · in-person on Day-1 and any red-flag day</div></div>
+        <div class="kv"><div class="kv-k">Nursing care</div><div class="kv-v">${d.label === "Dengue" ? "Twice daily · live-in option D4–D6" : "Twice daily · extended Day-1 stay for IV bolus"} · vitals · IV admin · I-O charting · family briefing every visit</div></div>
+        <div class="kv"><div class="kv-k">Investigation booking</div><div class="kv-v">All labs via empanelled diagnostic partner · sample at home · reports auto-pushed to Tracker and insurer portal</div></div>
+        <div class="kv"><div class="kv-k">Pharmacy delivery</div><div class="kv-v">E-prescription auto-pushed to network pharmacy · cashless delivery · nurse signs receipt · 24-hr buffer at home</div></div>
+      </div>
+    </div>
+
+    <div class="ops-section">
+      <div class="ops-section-h">Investigations protocol · ${d.label}</div>
+      <div class="card">
+        ${d.label === "Dengue" ? `
+        <div class="kv"><div class="kv-k">CBC + hematocrit</div><div class="kv-v">Daily D1–D7 · more frequent if platelets &lt; 50K</div></div>
+        <div class="kv"><div class="kv-k">NS1 / IgM-IgG</div><div class="kv-v">Day 1 if not already done</div></div>
+        <div class="kv"><div class="kv-k">LFT</div><div class="kv-v">Day 1, Day 4 · transaminase trend</div></div>
+        <div class="kv"><div class="kv-k">Electrolytes / RFT</div><div class="kv-v">Day 1, Day 4 · or earlier if vomiting / poor intake</div></div>
+        <div class="kv"><div class="kv-k">USG abdomen/chest</div><div class="kv-v">Conditional — pain / suspected plasma leak</div></div>
+        ` : `
+        <div class="kv"><div class="kv-k">Serum electrolytes</div><div class="kv-v">D1 mandatory · D3 if ongoing losses</div></div>
+        <div class="kv"><div class="kv-k">Urea & creatinine</div><div class="kv-v">D1 + D3 · detect pre-renal AKI</div></div>
+        <div class="kv"><div class="kv-k">CBC</div><div class="kv-v">D1 · hemoconcentration / WBC trend</div></div>
+        <div class="kv"><div class="kv-k">Stool routine / culture</div><div class="kv-v">Conditional — blood/mucus, fever &gt; 38.5°C</div></div>
+        <div class="kv"><div class="kv-k">ECG (portable)</div><div class="kv-v">Conditional — hypokalemia / palpitations</div></div>
+        `}
+      </div>
+    </div>
+
+    <div class="ops-section">
+      <div class="ops-section-h">Pharmacy protocol · ${d.label}</div>
+      <div class="card">
+        ${d.label === "Dengue" ? `
+        <div class="kv"><div class="kv-k">Anti-pyretics</div><div class="kv-v">Paracetamol 500/650 mg TDS-QDS · <strong style="color: var(--danger);">strictly no NSAID or aspirin</strong></div></div>
+        <div class="kv"><div class="kv-k">IV fluids</div><div class="kv-v">Ringer's Lactate / NS · titrated to clinical phase</div></div>
+        <div class="kv"><div class="kv-k">Anti-emetics</div><div class="kv-v">Ondansetron 4 mg PRN · domperidone alternative</div></div>
+        <div class="kv"><div class="kv-k">Adjuncts</div><div class="kv-v">ORS sachets · H2 / PPI if gastritis</div></div>
+        ` : `
+        <div class="kv"><div class="kv-k">IV fluids</div><div class="kv-v">RL / NS bolus D1 · maintenance · titrated to losses</div></div>
+        <div class="kv"><div class="kv-k">Anti-emetics</div><div class="kv-v">Ondansetron 4 mg PRN · metoclopramide alt</div></div>
+        <div class="kv"><div class="kv-k">Anti-diarrheals</div><div class="kv-v">Racecadotril (non-bloody) · probiotics · no loperamide if invasive</div></div>
+        <div class="kv"><div class="kv-k">Antibiotics</div><div class="kv-v">Only if dysentery / stool report supports — norfloxacin / azithromycin per Rx</div></div>
+        <div class="kv"><div class="kv-k">Electrolyte support</div><div class="kv-v">ORS · oral supplements · KCl if low K⁺</div></div>
+        `}
+      </div>
+    </div>
+  `,
+
+  monitor: (d) => {
+    const days = d.days;
+    const chart = d.label === "Dengue"
+      ? [
+        ["Vitals 4-hourly", "●,●,●,●,●,●,●"],
+        ["Symptom check", "●,●,●,●,●,●,●"],
+        ["I/O charting", "●,●,●,●,●,●,●"],
+        ["CBC (plt + hct)", "●,●,●,●,●,●,●"],
+        ["NS1 / IgM-IgG", "●,—,—,—,—,—,—"],
+        ["LFT", "●,—,—,●,—,—,—"],
+        ["Electrolytes / RFT", "●,—,—,●,△,—,—"],
+        ["IV fluids", "●,●,●,●,●,△,—"],
+        ["Doctor tele-review", "●,●,●,●,●,●,●"],
+        ["Doctor in-person", "●,—,—,△,△,△,—"],
+        ["Family briefing", "●,●,●,●,●,●,●"],
+      ]
+      : [
+        ["Vitals BD", "●,●,●,●,●"],
+        ["Symptom check", "●,●,●,●,●"],
+        ["I/O (vomit/stool/urine)", "●,●,●,●,●"],
+        ["Serum electrolytes", "●,—,●,—,△"],
+        ["Urea / creatinine", "●,—,●,—,—"],
+        ["CBC", "●,—,—,—,—"],
+        ["Stool routine", "△,—,—,—,—"],
+        ["IV fluids", "●,●,●,△,—"],
+        ["Doctor tele-review", "●,●,●,●,●"],
+        ["Doctor in-person", "●,—,△,△,—"],
+        ["Family briefing", "●,●,●,●,●"],
+      ];
+
+    return `
+    <div class="ops-section">
+      <div class="ops-section-h">Daily monitoring chart · ${days}-day grid</div>
+      <div class="card" style="padding: 0; overflow: hidden;">
+        <table style="width: 100%; border-collapse: collapse;">
+          <thead>
+            <tr>
+              <th style="text-align: left; padding: 14px 16px; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); background: var(--surface-alt); border-bottom: 1px solid var(--rule);">Activity</th>
+              ${Array.from({length: days}, (_,i) => `<th style="padding: 14px 0; font-size: 10px; font-weight: 700; letter-spacing: 0.04em; color: var(--muted); background: var(--surface-alt); border-bottom: 1px solid var(--rule);">D${i+1}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            ${chart.map(([row, marks], i) => `
+              <tr style="${i % 2 === 0 ? 'background: var(--surface);' : 'background: var(--surface-alt);'}">
+                <td style="padding: 11px 16px; font-size: 12px; color: var(--ink); border-bottom: 1px solid var(--rule-soft);">${row}</td>
+                ${marks.split(',').map(m => `<td style="padding: 11px 0; text-align: center; border-bottom: 1px solid var(--rule-soft);">${
+                  m === "●" ? '<span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent);"></span>' :
+                  m === "△" ? '<span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--warn);"></span>' :
+                  '<span style="color: var(--muted-2); font-size: 11px;">—</span>'
+                }</td>`).join('')}
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+        <div style="padding: 12px 16px; background: var(--surface-alt); display: flex; gap: 16px; font-size: 11px; color: var(--muted);">
+          <span style="display: inline-flex; align-items: center; gap: 4px;"><span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent);"></span> Mandatory</span>
+          <span style="display: inline-flex; align-items: center; gap: 4px;"><span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--warn);"></span> Conditional</span>
+          <span style="display: inline-flex; align-items: center; gap: 4px;">— Not scheduled</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ops-section">
+      <div class="ops-section-h">Review cadence</div>
+      <div class="card">
+        <div class="kv"><div class="kv-k">Morning review</div><div class="kv-v">08:30–10:30 by Treating Physician via tele/video, based on AM vitals</div></div>
+        <div class="kv"><div class="kv-k">Evening huddle</div><div class="kv-v">19:00–20:30 — nurse summarizes day's vitals/I-O/deviations; physician signs off the day's chart</div></div>
+        <div class="kv"><div class="kv-k">Threshold breach</div><div class="kv-v">Immediate call to Medical Officer if any value crosses personalized threshold</div></div>
+        <div class="kv"><div class="kv-k">EOD report</div><div class="kv-v">Daily Treatment Report auto-compiles, pushed to insurer by 22:00</div></div>
+      </div>
+    </div>
+  `;
+  },
+
+  escalate: (d) => `
+    <div class="ops-section">
+      <div class="ops-section-h">Red-flag triggers · per PHI protocol</div>
+      <div class="card card-danger">
+        <div class="card-h"><div class="card-h-ico danger">⚠</div>Immediate hospital transfer if any of these appear</div>
+        <ul class="card-list" style="margin-top: 10px;">
+          ${d.label === "Dengue" ? `
+          <li>Severe abdominal pain</li>
+          <li>Persistent vomiting</li>
+          <li>Clinical fluid accumulation (ascites, effusion)</li>
+          <li>Mucosal bleed</li>
+          <li>Lethargy / restlessness</li>
+          <li>Hepatomegaly &gt; 2 cm</li>
+          <li>Hematocrit rise + platelet drop together</li>
+          <li>Hypotension / shock</li>
+          <li>Altered sensorium</li>
+          <li>Platelet &lt; 20K with bleeding</li>
+          ` : `
+          <li>Persistent vomiting · cannot retain fluids</li>
+          <li>Severe dehydration · hypotension · oliguria</li>
+          <li>Altered mental status / confusion</li>
+          <li>Severe electrolyte derangement (Na &lt; 130 or &gt; 150 · K &lt; 3.0 or &gt; 5.5)</li>
+          <li>Pre-renal AKI (rising creatinine)</li>
+          <li>Bloody stool with high fever</li>
+          <li>Severe abdominal pain · peritoneal signs</li>
+          <li>Any clinician concern</li>
+          `}
+        </ul>
+      </div>
+    </div>
+
+    <div class="ops-section">
+      <div class="ops-section-h">Three-level escalation matrix</div>
+      <div class="tri">
+        <div class="card card-warn">
+          <div style="font-family: var(--display); font-weight: 700; font-size: 11px; letter-spacing: 0.10em; text-transform: uppercase; color: var(--warn); margin-bottom: 8px;">● Level 1 · Amber</div>
+          <div style="font-family: var(--display); font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1;">&lt; 30 min</div>
+          <div style="font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin: 4px 0 14px;">Response SLA</div>
+          <div style="font-size: 11px; font-weight: 700; margin-bottom: 4px;">Triggers</div>
+          <div style="font-size: 11.5px; color: var(--ink-2); line-height: 1.5;">Vitals trending toward threshold · sub-optimal response after 24 hrs · minor ADR</div>
+          <div style="font-size: 11px; font-weight: 700; margin: 12px 0 4px;">Owner</div>
+          <div style="font-size: 11.5px; color: var(--ink-2);">Treating Physician</div>
+        </div>
+        <div class="card" style="background: #FCE9DD; border-color: rgba(180,83,9,0.4);">
+          <div style="font-family: var(--display); font-weight: 700; font-size: 11px; letter-spacing: 0.10em; text-transform: uppercase; color: #92400e; margin-bottom: 8px;">● Level 2 · Orange</div>
+          <div style="font-family: var(--display); font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1;">&lt; 15 min</div>
+          <div style="font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin: 4px 0 14px;">Response SLA</div>
+          <div style="font-size: 11px; font-weight: 700; margin-bottom: 4px;">Triggers</div>
+          <div style="font-size: 11.5px; color: var(--ink-2); line-height: 1.5;">Personal warning band breached · persistent vomiting · family concern</div>
+          <div style="font-size: 11px; font-weight: 700; margin: 12px 0 4px;">Owner</div>
+          <div style="font-size: 11.5px; color: var(--ink-2);">MO + Treating Physician</div>
+        </div>
+        <div class="card card-danger">
+          <div style="font-family: var(--display); font-weight: 700; font-size: 11px; letter-spacing: 0.10em; text-transform: uppercase; color: var(--danger); margin-bottom: 8px;">● Level 3 · Red</div>
+          <div style="font-family: var(--display); font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1;">&lt; 5 min</div>
+          <div style="font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin: 4px 0 14px;">Response SLA</div>
+          <div style="font-size: 11px; font-weight: 700; margin-bottom: 4px;">Triggers</div>
+          <div style="font-size: 11.5px; color: var(--ink-2); line-height: 1.5;">Any red flag · 108/ambulance dispatched · ER alerted · hand-off note sent</div>
+          <div style="font-size: 11px; font-weight: 700; margin: 12px 0 4px;">Owner</div>
+          <div style="font-size: 11.5px; color: var(--ink-2);">MO + Care Coordinator</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ops-section">
+      <div class="ops-section-h">Post-escalation governance</div>
+      <div class="card">
+        <div class="kv"><div class="kv-k">RCA within 48 hrs</div><div class="kv-v">Every Level-2/3 event reviewed by Visit's Quality Cell</div></div>
+        <div class="kv"><div class="kv-k">Insurer informed</div><div class="kv-v">Every Level-3 same day · ER hand-off note shared within 24 hrs</div></div>
+        <div class="kv"><div class="kv-k">IPD conversion</div><div class="kv-v">If case converts to IPD, home care case closed; final invoice raised for services up to transfer</div></div>
+      </div>
+    </div>
+  `,
+
+  mis: (d) => `
+    <div class="ops-section">
+      <div class="ops-section-h">Insurer Console · ${d.member.policy}</div>
+      <div class="card card-ink">
+        <div class="card-h"><div class="card-h-ico">📊</div>Daily feed cadence</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.12);">
+          <div>
+            <div style="font-size: 10px; color: rgba(255,255,255,0.5); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; margin-bottom: 6px;">Morning Brief</div>
+            <div style="font-family: var(--display); font-size: 16px; font-weight: 600;">By 10:30</div>
+            <div style="font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 4px;">Last 24 hr vitals · plan · deviations</div>
+          </div>
+          <div>
+            <div style="font-size: 10px; color: rgba(255,255,255,0.5); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; margin-bottom: 6px;">EOD Report</div>
+            <div style="font-family: var(--display); font-size: 16px; font-weight: 600;">By 22:00</div>
+            <div style="font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 4px;">Clinical chart · drugs · labs · running cost</div>
+          </div>
+          <div>
+            <div style="font-size: 10px; color: rgba(255,255,255,0.5); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; margin-bottom: 6px;">Event-Based</div>
+            <div style="font-family: var(--display); font-size: 16px; font-weight: 600;">&lt; 30 min</div>
+            <div style="font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 4px;">Any Level-2/3 escalation</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ops-section">
+      <div class="ops-section-h">Today's insurer feed log</div>
+      <div class="card">
+        <div class="feed-item"><div class="feed-time">10:28</div><div class="feed-event">Morning Status Brief sent<small>Last 24 hr vitals · today's plan · no deviations</small></div><div class="feed-pill fp-done">✓ Done</div></div>
+        <div class="feed-item"><div class="feed-time">14:15</div><div class="feed-event">Lab reports auto-uploaded<small>${d.label === "Dengue" ? "CBC + LFT D4" : "Electrolytes + RFT D3"}</small></div><div class="feed-pill fp-done">✓ Done</div></div>
+        <div class="feed-item"><div class="feed-time">17:30</div><div class="feed-event">Mid-day vitals update<small>Auto-push from Tracker</small></div><div class="feed-pill fp-done">✓ Done</div></div>
+        <div class="feed-item"><div class="feed-time">22:00</div><div class="feed-event">EOD Clinical & Cost Report<small>Full day's chart + ${d.label === "Dengue" ? "₹8,900" : "₹6,150"} consumed</small></div><div class="feed-pill fp-now">Now</div></div>
+      </div>
+    </div>
+
+    <div class="ops-section">
+      <div class="ops-section-h">Data fields in Daily Cost Report</div>
+      <div class="card">
+        <div class="kv"><div class="kv-k">Case identification</div><div class="kv-v">Case ID · AL Number · Day N of total · Diagnosis (ICD-10)</div></div>
+        <div class="kv"><div class="kv-k">Service log</div><div class="kv-v">Nursing hours by shift · doctor consults · labs done · pharmacy delivered</div></div>
+        <div class="kv"><div class="kv-k">Financial</div><div class="kv-v">Running total against package cap · balance for extensions</div></div>
+        <div class="kv"><div class="kv-k">Clinical summary</div><div class="kv-v">Auto-generated from SOAP note · key vitals · trend commentary</div></div>
+        <div class="kv"><div class="kv-k">Red-flag scan</div><div class="kv-v">Auto-flagged on any threshold breach in last 24 hrs</div></div>
+      </div>
+    </div>
+  `,
+
+  complete: (d) => `
+    <div class="ops-section">
+      <div class="ops-section-h">Clinical exit criteria · ${d.label}</div>
+      <div class="card">
+        ${(d.label === "Dengue" ? [
+          ["Afebrile period", "Fever-free ≥ 48 hours without anti-pyretics"],
+          ["Platelet trajectory", "Platelets > 100K and rising on two consecutive CBCs"],
+          ["Hematocrit", "Stable, no plasma leak"],
+          ["Hemodynamics", "Stable BP and pulse, no postural drop"],
+          ["Oral intake", "Adequate, no vomiting in last 24 hrs"],
+          ["Warning signs", "No abdominal pain, no bleeding, no lethargy"],
+          ["LFT", "Transaminases trending down or within 2× ULN"],
+        ] : [
+          ["Vomiting", "No vomiting in last 24 hours, tolerating oral solids"],
+          ["Stool frequency", "≤ 2 formed/semi-formed stools per day"],
+          ["Hydration", "Mucous membranes moist, urine output ≥ 1 ml/kg/hr"],
+          ["Hemodynamics", "Stable BP and pulse, no postural drop"],
+          ["Electrolytes", "Within normal range or trend confirming correction"],
+          ["Renal function", "Urea + creatinine normalized from any D1 derangement"],
+          ["Functional", "Ambulating, oral intake adequate, no abd pain"],
+        ]).map(c => `<div class="kv"><div class="kv-k">${c[0]}</div><div class="kv-v">${c[1]}</div></div>`).join('')}
+      </div>
+    </div>
+
+    <div class="ops-section">
+      <div class="ops-section-h">Sign-off process · 4 steps</div>
+      <div class="card">
+        <div class="kv"><div class="kv-k">1 · Final review</div><div class="kv-v">On the last protocol day (or earlier if recovered), Treating Physician runs the exit checklist</div></div>
+        <div class="kv"><div class="kv-k">2 · Completion Note</div><div class="kv-v">Diagnosis at exit · final status against each criterion · follow-up advice · red-flag symptoms for next 7 days</div></div>
+        <div class="kv"><div class="kv-k">3 · Closure call</div><div class="kv-v">By Care Coordinator · member NPS captured · equipment retrieved · all documentation locked</div></div>
+        <div class="kv"><div class="kv-k">4 · Status → Closed</div><div class="kv-v">"Clinically Closed" on Tracker · opens final invoicing flow</div></div>
+      </div>
+    </div>
+
+    <div class="ops-section">
+      <div class="ops-section-h">If exit criteria not met</div>
+      <div class="card card-warn">
+        <div class="card-h"><div class="card-h-ico warn">↻</div>Extension Request triggered</div>
+        <div class="card-body">Treating Physician submits Extension Request via insurer concurrence flow, with clinical justification and proposed additional duration. Member continues only after extension is approved.</div>
+      </div>
+    </div>
+  `,
+
+  invoice: (d) => `
+    <div class="ops-section">
+      <div class="ops-section-h">Final invoice · indicative line items</div>
+      <div class="card">
+        <table class="inv-table">
+          <thead>
+            <tr><th>Line item</th><th>Qty</th><th>Day</th></tr>
+          </thead>
+          <tbody>
+            ${d.finalLines.map(l => `<tr><td>${l[0]}</td><td>${l[1]}</td><td style="color: var(--muted); font-size: 11px;">${l[3]}</td></tr>`).join('')}
+          </tbody>
+          <tfoot>
+            <tr><td>Package total (pre-GST)</td><td></td><td>${d.package}</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <div style="font-size: 12px; color: var(--muted); font-style: italic; margin-top: 8px;">Package is fixed-fee · line items above indicative · GST additional</div>
+    </div>
+
+    <div class="ops-section">
+      <div class="ops-section-h">Submission pack</div>
+      <div class="dual">
+        <div class="card">
+          <div class="card-h"><div class="card-h-ico accent">📄</div>Core documents</div>
+          <ul class="card-list">
+            <li>Final invoice on Visit letterhead</li>
+            <li>Pre-auth letter + all approvals</li>
+            <li>Day-wise signed monitoring chart (D1–D${d.days})</li>
+            <li>All SOAP notes + Completion Note</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-h"><div class="card-h-ico lav">🧪</div>Clinical evidence</div>
+          <ul class="card-list">
+            <li>All lab reports (timestamped)</li>
+            <li>Nurse-signed drug administration log</li>
+            <li>Member's signed consent + NPS</li>
+            <li>Equipment retrieval acknowledgement</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="ops-section">
+      <div class="ops-section-h">Settlement workflow</div>
+      <div class="card">
+        <div class="kv"><div class="kv-k">Submission</div><div class="kv-v">Within 7 working days of clinical closure · full pack via agreed portal</div></div>
+        <div class="kv"><div class="kv-k">Query window</div><div class="kv-v">Standard 7 working days · Visit Insurer Desk responds in 24 hrs</div></div>
+        <div class="kv"><div class="kv-k">Payment</div><div class="kv-v">Per MoU settlement timeline (typical 30–45 days from clean submission)</div></div>
+        <div class="kv"><div class="kv-k">Reconciliation</div><div class="kv-v">Finance reconciles paid amount against invoice · short-settlement raised in 5 working days</div></div>
+      </div>
+    </div>
+  `,
+};
+
+// ============================================================
+// STATE MACHINE
+// ============================================================
+const state = {
+  cond: "dengue",       // dengue | age
+  stage: 0,             // 0..8
+  screen: 0,            // index into SCREENS[stage_key]
+};
+
+let autoTimer = null;
+
+function totalScreens() {
+  let n = 0;
+  STAGES.forEach(s => n += SCREENS[s.key].length);
+  return n;
+}
+
+function currentScreenNumber() {
+  let n = 1;
+  for (let i = 0; i < state.stage; i++) n += SCREENS[STAGES[i].key].length;
+  return n + state.screen;
+}
+
+function render() {
+  const d = COND[state.cond];
+  const stage = STAGES[state.stage];
+  const screens = SCREENS[stage.key];
+  const screen = screens[state.screen];
+  const screenObj = screen.build(d);
+
+  // === ops panel ===
+  document.getElementById('stage-hero').innerHTML = `
+    <div class="stage-tag${stage.key === 'escalate' ? ' danger' : stage.key === 'complete' ? ' success' : stage.key === 'invoice' ? ' success' : ''}">Stage ${stage.n} of 9 · ${d.label}</div>
+    <h1 class="stage-h1">${stage.title}</h1>
+    <p class="stage-lede">${SCREEN_LEDES[stage.key] || ''}</p>
+  `;
+
+  // mini timeline
+  document.getElementById('mini-timeline').innerHTML = STAGES.map((s, i) => {
+    const cls = i === state.stage ? "active" : i < state.stage ? "done" : "";
+    return `
+      <div class="mt-step ${cls}" data-stage="${i}">
+        <div class="mt-num">${s.n}</div>
+        ${i === state.stage ? `<span class="mt-label">${s.short}</span>` : ''}
+      </div>
+      ${i < STAGES.length - 1 ? '<div class="mt-sep"></div>' : ''}
+    `;
+  }).join('');
+  document.querySelectorAll('.mt-step').forEach(node => {
+    node.addEventListener('click', () => {
+      state.stage = parseInt(node.dataset.stage);
+      state.screen = 0;
+      render();
+    });
+  });
+
+  // ops content
+  document.getElementById('ops-content').innerHTML = OPS[stage.key] ? OPS[stage.key](d) : '';
+
+  // === phone ===
+  document.getElementById('phone-screen-counter').textContent =
+    `Screen ${currentScreenNumber()} of ${totalScreens()} · Stage ${stage.n}.${state.screen + 1}`;
+  document.getElementById('phone-screen-name').textContent = screen.name;
+
+  // app bar
+  const ab = screenObj.appbar;
+  document.getElementById('phone-appbar').innerHTML = `
+    <div class="ab-back ${ab.back ? '' : 'hidden'}" id="phone-back">‹</div>
+    <div class="ab-title">${ab.title}</div>
+    ${ab.action ? `<div class="ab-action">${ab.action}</div>` : '<div style="width:32px;"></div>'}
+  `;
+
+  // body
+  document.getElementById('phone-screen').innerHTML = screenObj.body;
+
+  // bind taps
+  document.querySelectorAll('[data-action]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      const a = el.dataset.action;
+      handleAction(a);
+    });
+  });
+  const back = document.getElementById('phone-back');
+  if (back && ab.back) {
+    back.addEventListener('click', () => goBack());
+  }
+}
+
+const SCREEN_LEDES = {
+  identify: "A member calls or walks into the Visit OPD funnel. Visit confirms eligibility through universal safety gates and offers Home Care as a covered, cashless path.",
+  allocate: "The Care Allocation Engine matches the case to the right doctor and nurse — by clinical fit, geography, and capacity — within 15 minutes.",
+  preauth: "Visit's Insurer Desk submits the cashless request inside an hour, handles any insurer queries, and locks the package, duration, and AL number before service starts.",
+  treat: "Four parallel streams launch the moment cashless approval is in — doctor consults, nursing rounds, lab sample collection, and pharmacy delivery — all coordinated through the Visit Care Tracker.",
+  monitor: "Twice-daily nurse rounds, daily clinician review, and threshold-based red-flag scanning — every vital, drug, lab, and note logged to the Tracker.",
+  escalate: "The moment a red-flag fires, a three-level escalation matrix kicks in: amber under 30 min, orange under 15 min, red under 5 min — with the network ambulance dispatched and the insurer's emergency desk looped in.",
+  mis: "Two scheduled feeds daily plus event-based pings — the insurer is never more than 24 hours behind on what is happening clinically and financially.",
+  complete: "Discharge is gated by a clinical exit checklist, not by elapsed days. Only the Treating Physician's sign-off closes the case.",
+  invoice: "Final invoice triggers the moment the case is moved to 'Clinically Closed'. Submission pack assembled automatically, sent inside 7 working days.",
+};
+
+// ============================================================
+// ACTION ROUTER
+// ============================================================
+function handleAction(action) {
+  stopAuto();
+  switch (action) {
+    case 'next':
+      advance();
+      break;
+    case 'skip-escalate':
+      // skip the escalate stage entirely
+      state.stage = STAGES.findIndex(s => s.key === 'mis');
+      state.screen = 0;
+      render();
+      break;
+    case 'skip-back-to-monitor':
+      // after the IPD conversion, jump back to the MIS stage (this is the alt path)
+      state.stage = STAGES.findIndex(s => s.key === 'mis');
+      state.screen = 0;
+      render();
+      break;
+    case 'restart':
+      state.stage = 0;
+      state.screen = 0;
+      render();
+      break;
+    case 'switch-condition':
+      state.cond = state.cond === 'dengue' ? 'age' : 'dengue';
+      state.stage = 0;
+      state.screen = 0;
+      document.querySelectorAll('.cond-btn').forEach(b => b.classList.toggle('active', b.dataset.cond === state.cond));
+      render();
+      break;
+    default:
+      advance();
+  }
+}
+
+function advance() {
+  const stage = STAGES[state.stage];
+  const screens = SCREENS[stage.key];
+  if (state.screen < screens.length - 1) {
+    state.screen++;
+  } else if (state.stage < STAGES.length - 1) {
+    state.stage++;
+    state.screen = 0;
+  }
+  render();
+}
+
+function goBack() {
+  if (state.screen > 0) {
+    state.screen--;
+  } else if (state.stage > 0) {
+    state.stage--;
+    state.screen = SCREENS[STAGES[state.stage].key].length - 1;
+  }
+  render();
+}
+
+// ============================================================
+// AUTO-PLAY
+// ============================================================
+function startAuto() {
+  stopAuto();
+  document.getElementById('auto-btn').textContent = '⏸ Pause';
+  document.getElementById('auto-btn').classList.add('primary');
+  autoTimer = setInterval(() => {
+    const total = totalScreens();
+    if (currentScreenNumber() < total) {
+      advance();
+    } else {
+      stopAuto();
+    }
+  }, 3000);
+}
+function stopAuto() {
+  if (autoTimer) {
+    clearInterval(autoTimer);
+    autoTimer = null;
+    document.getElementById('auto-btn').textContent = '▶ Auto-play';
+  }
+}
+
+// ============================================================
+// LISTENERS
+// ============================================================
+document.getElementById('cond-switch').addEventListener('click', e => {
+  const btn = e.target.closest('.cond-btn');
+  if (!btn) return;
+  stopAuto();
+  state.cond = btn.dataset.cond;
+  state.stage = 0;
+  state.screen = 0;
+  document.querySelectorAll('.cond-btn').forEach(b => b.classList.toggle('active', b.dataset.cond === state.cond));
+  render();
+});
+
+document.getElementById('restart-btn').addEventListener('click', () => {
+  stopAuto();
+  state.stage = 0;
+  state.screen = 0;
+  render();
+});
+
+document.getElementById('auto-btn').addEventListener('click', () => {
+  if (autoTimer) stopAuto();
+  else startAuto();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); advance(); }
+  if (e.key === 'ArrowLeft') goBack();
+});
+
+// init
+render();
+</script>
+</body>
+</html>
